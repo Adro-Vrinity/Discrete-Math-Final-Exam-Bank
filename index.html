@@ -1,0 +1,2332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATH QUEST: Bank Soal UAS Matematika Pemrograman</title>
+  <!-- Google Fonts Pixel-Art & Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgDark: '#1a1b26',
+            cardDark: '#24283b',
+            cardHover: '#2c3149',
+            borderPx: '#414868',
+            goldPx: '#e0af68',
+            greenPx: '#9ece6a',
+            orangePx: '#ff9e64',
+            redPx: '#f7768e',
+            cyanPx: '#7dcfff',
+            purplePx: '#bb9af7',
+            textLight: '#c0caf5',
+            textMuted: '#8992b8',
+          },
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            silk: ['"Silkscreen"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #1a1b26;
+      --card: #24283b;
+      --border: #414868;
+      --gold: #e0af68;
+      --green: #9ece6a;
+      --orange: #ff9e64;
+      --red: #f7768e;
+      --cyan: #7dcfff;
+      --text: #c0caf5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      background-image:
+        linear-gradient(rgba(125, 207, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 207, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+      min-height: 100vh;
+    }
+
+    .pixel-box {
+      border: 3px solid var(--border);
+      box-shadow: 5px 5px 0px #0f1017;
+      border-radius: 4px;
+    }
+
+    .pixel-box-gold {
+      border: 3px solid var(--gold);
+      box-shadow: 5px 5px 0px #0f1017;
+      border-radius: 4px;
+    }
+
+    .pixel-box-cyan {
+      border: 3px solid var(--cyan);
+      box-shadow: 5px 5px 0px #0f1017;
+      border-radius: 4px;
+    }
+
+    .pixel-btn {
+      border: 3px solid #0f1017;
+      box-shadow: 0 4px 0 #0f1017, inset 0 2px 0 rgba(255,255,255,0.2);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .pixel-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .pixel-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0f1017, inset 0 2px 0 rgba(255,255,255,0.1);
+    }
+
+    .pixel-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .pixel-card-hover {
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pixel-card-hover:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px #0f1017;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #14151e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #414868;
+      border: 2px solid #14151e;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7dcfff;
+    }
+
+    .scanline {
+      background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,0),
+        rgba(255,255,255,0) 50%,
+        rgba(0,0,0,0.08) 50%,
+        rgba(0,0,0,0.08)
+      );
+      background-size: 100% 4px;
+    }
+
+    .hidden-view {
+      display: none !important;
+    }
+
+    .math-pill {
+      background: #161822;
+      border: 2px solid #414868;
+      padding: 2px 8px;
+      border-radius: 3px;
+      color: #7dcfff;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .q-grid-btn {
+      border: 2px solid #414868;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      transition: transform 0.08s ease;
+    }
+    .q-grid-btn:hover {
+      border-color: #e0af68;
+    }
+  </style>
+</head>
+<body class="text-textLight flex flex-col">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#14151f] border-b-4 border-borderPx shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="showView('dashboard')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 bg-goldPx border-2 border-[#0f1017] flex items-center justify-center shadow-[3px_3px_0_#0f1017] shrink-0">
+          <svg class="w-6 h-6 text-[#1a1b26]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 4h16v3H7v4h10v3H7v4h13v3H4V4zm10 10h2v2h-2v-2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-pixel text-xs sm:text-sm text-goldPx tracking-wider group-hover:text-yellow-300 transition">MATH QUEST</h1>
+          <p class="font-silk text-[10px] sm:text-xs text-cyanPx">BANK SOAL UAS MAT. PEMROGRAMAN</p>
+        </div>
+      </button>
+
+      <nav class="flex flex-wrap items-center gap-2">
+        <button onclick="showView('dashboard')" id="nav-dashboard" class="pixel-btn bg-cardDark text-textLight px-3 py-2 font-silk text-xs">
+          HOME
+        </button>
+        <button onclick="showView('materi')" id="nav-materi" class="pixel-btn bg-cyanPx text-[#1a1b26] px-3 py-2 font-silk text-xs font-bold">
+          MATERI
+        </button>
+        <button onclick="showView('quiz-select')" id="nav-quiz" class="pixel-btn bg-greenPx text-[#1a1b26] px-3 py-2 font-silk text-xs font-bold">
+          MULAI KUIS
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+    <section id="view-dashboard" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="pixel-box-gold bg-cardDark p-6 sm:p-8 relative overflow-hidden scanline">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-4 max-w-2xl">
+            <div class="inline-flex items-center gap-2 bg-[#161822] border-2 border-cyanPx px-3 py-1">
+              <span class="w-2 h-2 bg-greenPx inline-block animate-pulse"></span>
+              <span class="font-silk text-[10px] sm:text-xs text-cyanPx">EDISI UAS • MATEMATIKA DISKRIT • 150 SOAL</span>
+            </div>
+            <h2 class="font-pixel text-lg sm:text-2xl lg:text-3xl text-goldPx leading-relaxed">
+              MATH QUEST:<br />BANK SOAL UAS
+            </h2>
+            <p class="text-sm sm:text-base text-textLight leading-relaxed">
+              Persiapkan UAS Matematika Pemrograman dengan rangkuman materi terstruktur (<span class="text-cyanPx font-semibold">Segmen → Materi → Submateri</span>) serta <span class="text-greenPx font-semibold">150 soal pilihan ganda</span> terbagi dalam 3 level kesulitan: Normal (50), Sulit (50), dan Sangat Sulit (50).
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="showView('quiz-select')" class="pixel-btn bg-greenPx text-[#1a1b26] font-pixel text-xs px-5 py-3.5">
+                ▶ MULAI KUIS
+              </button>
+              <button onclick="showView('materi')" class="pixel-btn bg-cyanPx text-[#1a1b26] font-pixel text-xs px-5 py-3.5">
+                📖 RANGKUMAN MATERI
+              </button>
+              <button onclick="openResetModal()" class="pixel-btn bg-redPx text-[#1a1b26] font-silk text-xs px-4 py-3 font-bold">
+                ↺ RESET PROGRES
+              </button>
+            </div>
+          </div>
+
+          <!-- Pixel Trophy / Terminal SVG -->
+          <div class="hidden lg:flex items-center justify-center shrink-0">
+            <div class="pixel-box bg-[#161822] p-5 w-64 text-center space-y-2">
+              <svg class="w-24 h-24 mx-auto" viewBox="0 0 32 32" shape-rendering="crispEdges">
+                <rect x="4" y="4" width="24" height="20" fill="#24283b" stroke="#7dcfff" stroke-width="2"/>
+                <rect x="6" y="6" width="20" height="14" fill="#1a1b26"/>
+                <rect x="8" y="9" width="6" height="2" fill="#9ece6a"/>
+                <rect x="16" y="9" width="8" height="2" fill="#e0af68"/>
+                <rect x="8" y="13" width="10" height="2" fill="#7dcfff"/>
+                <rect x="8" y="17" width="4" height="2" fill="#f7768e"/>
+                <rect x="13" y="17" width="8" height="2" fill="#c0caf5"/>
+                <rect x="12" y="24" width="8" height="2" fill="#414868"/>
+                <rect x="9" y="26" width="14" height="3" fill="#e0af68"/>
+              </svg>
+              <p class="font-silk text-xs text-goldPx" id="hero-rank-label">RANK: NOVICE</p>
+              <p class="text-[11px] text-textMuted">Target: Kuasai 4 Segmen</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Player Stats Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="pixel-box bg-cardDark p-4">
+          <p class="font-silk text-[11px] text-textMuted mb-1">TOTAL XP</p>
+          <p class="font-pixel text-lg sm:text-xl text-goldPx" id="stat-xp">0</p>
+          <div class="mt-2 h-2 bg-[#161822] border border-borderPx">
+            <div id="stat-xp-bar" class="h-full bg-goldPx" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="pixel-box bg-cardDark p-4">
+          <p class="font-silk text-[11px] text-textMuted mb-1">SOAL TERJAWAB</p>
+          <p class="font-pixel text-lg sm:text-xl text-cyanPx"><span id="stat-answered">0</span><span class="text-xs text-textMuted">/150</span></p>
+          <p class="text-[11px] text-textMuted mt-2">Benar: <span id="stat-correct" class="text-greenPx font-bold">0</span></p>
+        </div>
+        <div class="pixel-box bg-cardDark p-4">
+          <p class="font-silk text-[11px] text-textMuted mb-1">AKURASI</p>
+          <p class="font-pixel text-lg sm:text-xl text-greenPx" id="stat-accuracy">0%</p>
+          <p class="text-[11px] text-textMuted mt-2">Salah: <span id="stat-wrong" class="text-redPx font-bold">0</span></p>
+        </div>
+        <div class="pixel-box bg-cardDark p-4">
+          <p class="font-silk text-[11px] text-textMuted mb-1">STREAK TERBAIK</p>
+          <p class="font-pixel text-lg sm:text-xl text-orangePx" id="stat-streak">0 🔥</p>
+          <p class="text-[11px] text-textMuted mt-2">Saat ini: <span id="stat-cur-streak" class="text-goldPx font-bold">0</span></p>
+        </div>
+      </div>
+
+      <!-- 4 Segments Overview -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-pixel text-sm sm:text-base text-cyanPx">▸ PILIHAN SEGMEN MATERI</h3>
+          <span class="font-silk text-xs text-textMuted">Klik kartu untuk membuka rangkuman</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="dashboard-segments-grid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: RANGKUMAN MATERI ==================== -->
+    <section id="view-materi" class="hidden-view space-y-6">
+      <div class="pixel-box-cyan bg-cardDark p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-silk text-xs text-cyanPx mb-1">CODEX AKADEMI</p>
+          <h2 class="font-pixel text-base sm:text-xl text-goldPx">RANGKUMAN MATERI</h2>
+          <p class="text-xs sm:text-sm text-textMuted mt-1">Navigasi hierarkis: Segmen → Materi → Submateri</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="showView('quiz-select')" class="pixel-btn bg-greenPx text-[#1a1b26] font-silk text-xs px-4 py-2 font-bold">
+            LATIHAN SOAL ▶
+          </button>
+          <button onclick="showView('dashboard')" class="pixel-btn bg-cardHover text-textLight font-silk text-xs px-4 py-2">
+            ← HOME
+          </button>
+        </div>
+      </div>
+
+      <!-- Segment Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="materi-segment-tabs">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Content Area: Sidebar (Materi & Submateri) + Detail Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside class="lg:col-span-4 pixel-box bg-cardDark p-4 space-y-4" id="materi-sidebar">
+          <!-- Rendered by JS -->
+        </aside>
+
+        <article class="lg:col-span-8 pixel-box bg-cardDark p-5 sm:p-7 space-y-6" id="materi-content">
+          <!-- Rendered by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QUIZ SELECT ==================== -->
+    <section id="view-quiz-select" class="hidden-view space-y-6">
+      <div class="pixel-box-gold bg-cardDark p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-silk text-xs text-goldPx mb-1">ARENA UJIAN</p>
+          <h2 class="font-pixel text-base sm:text-xl text-textLight">PILIH LEVEL KESULITAN</h2>
+          <p class="text-xs sm:text-sm text-textMuted mt-1">Setiap level memiliki tepat 50 soal unik pilihan ganda (A/B/C/D).</p>
+        </div>
+        <button onclick="showView('dashboard')" class="pixel-btn bg-cardHover text-textLight font-silk text-xs px-4 py-2">
+          ← HOME
+        </button>
+      </div>
+
+      <!-- Optional Segment Filter -->
+      <div class="pixel-box bg-cardDark p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <label class="font-silk text-xs text-cyanPx" for="quiz-segment-filter">FILTER SEGMEN LATIHAN:</label>
+        <select id="quiz-segment-filter" class="bg-[#161822] border-2 border-borderPx text-textLight font-mono text-xs sm:text-sm px-3 py-2 rounded outline-none focus:border-cyanPx">
+          <option value="ALL">Semua Segmen (50 Soal Penuh)</option>
+          <option value="1">Segmen 1: Himpunan dan Operasinya</option>
+          <option value="2">Segmen 2: Relasi</option>
+          <option value="3">Segmen 3: Fungsi</option>
+          <option value="4">Segmen 4: Aplikasi UAS &amp; Logika Kuantor</option>
+        </select>
+      </div>
+
+      <!-- Difficulty Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Normal -->
+        <div class="pixel-box bg-cardDark p-6 flex flex-col justify-between gap-5 pixel-card-hover border-greenPx">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-greenPx text-[#1a1b26] font-silk text-xs font-bold px-2.5 py-1 border-2 border-[#0f1017]">NORMAL</span>
+              <span class="font-pixel text-xs text-greenPx">50 SOAL</span>
+            </div>
+            <h3 class="font-pixel text-sm text-textLight leading-relaxed">PETUALANG PEMULA</h3>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Pemahaman konsep dasar, notasi himpunan, operasi standar, komponen relasi, jenis fungsi, dan soal inklusi-eksklusi 2 himpunan.
+            </p>
+            <div class="text-xs text-greenPx font-mono bg-[#161822] border border-borderPx p-2">
+              Reward: +10 XP / soal benar
+            </div>
+          </div>
+          <button onclick="startQuiz('normal')" class="pixel-btn bg-greenPx text-[#1a1b26] font-pixel text-xs w-full py-3.5">
+            MULAI NORMAL ▶
+          </button>
+        </div>
+
+        <!-- Sulit -->
+        <div class="pixel-box bg-cardDark p-6 flex flex-col justify-between gap-5 pixel-card-hover border-orangePx">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-orangePx text-[#1a1b26] font-silk text-xs font-bold px-2.5 py-1 border-2 border-[#0f1017]">SULIT</span>
+              <span class="font-pixel text-xs text-orangePx">50 SOAL</span>
+            </div>
+            <h3 class="font-pixel text-sm text-textLight leading-relaxed">KSATRIA DISKRIT</h3>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Perampatan himpunan, hukum aljabar &amp; dualitas, invers/komposisi relasi, uji sifat relasi (graf berarah), komposisi fungsi &amp; tabel sifat.
+            </p>
+            <div class="text-xs text-orangePx font-mono bg-[#161822] border border-borderPx p-2">
+              Reward: +20 XP / soal benar
+            </div>
+          </div>
+          <button onclick="startQuiz('sulit')" class="pixel-btn bg-orangePx text-[#1a1b26] font-pixel text-xs w-full py-3.5">
+            MULAI SULIT ▶
+          </button>
+        </div>
+
+        <!-- Sangat Sulit -->
+        <div class="pixel-box bg-cardDark p-6 flex flex-col justify-between gap-5 pixel-card-hover border-redPx">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="bg-redPx text-[#1a1b26] font-silk text-xs font-bold px-2.5 py-1 border-2 border-[#0f1017]">SANGAT SULIT</span>
+              <span class="font-pixel text-xs text-redPx">50 SOAL</span>
+            </div>
+            <h3 class="font-pixel text-sm text-textLight leading-relaxed">BOSS FINAL UAS</h3>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Penalaran tingkat tinggi: beda setangkup terampatkan, inklusi-eksklusi 3 himpunan, logika kuantor bersarang, analisis kode Python, &amp; kasus industri.
+            </p>
+            <div class="text-xs text-redPx font-mono bg-[#161822] border border-borderPx p-2">
+              Reward: +35 XP / soal benar
+            </div>
+          </div>
+          <button onclick="startQuiz('sangat_sulit')" class="pixel-btn bg-redPx text-[#1a1b26] font-pixel text-xs w-full py-3.5">
+            MULAI SANGAT SULIT ▶
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: QUIZ RUNNER ==================== -->
+    <section id="view-quiz-run" class="hidden-view space-y-5">
+      <!-- Quiz Header Bar -->
+      <div class="pixel-box bg-cardDark p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span id="q-diff-badge" class="font-silk text-xs font-bold px-2.5 py-1 border-2 border-[#0f1017] bg-greenPx text-[#1a1b26]">NORMAL</span>
+          <span class="font-pixel text-xs text-goldPx">SOAL <span id="q-current-num">1</span>/<span id="q-total-num">50</span></span>
+          <span id="q-seg-filter-badge" class="text-[11px] bg-[#161822] border border-borderPx px-2 py-1 text-cyanPx">Semua Segmen</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-textMuted hidden sm:inline">Skor Sesi:</span>
+          <span class="font-silk text-xs text-greenPx" id="q-session-correct">0 Benar</span>
+          <span class="font-silk text-xs text-redPx" id="q-session-wrong">0 Salah</span>
+          <button onclick="finishQuiz()" class="pixel-btn bg-goldPx text-[#1a1b26] font-silk text-xs px-3 py-1.5 font-bold ml-2">
+            SELESAI
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Quiz Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Panel -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="pixel-box bg-cardDark p-5 sm:p-7 space-y-5">
+            <!-- Hierarchy Labels -->
+            <div class="flex flex-wrap gap-2 text-[11px] font-silk">
+              <span id="q-label-seg" class="bg-[#161822] border border-cyanPx text-cyanPx px-2 py-1">Segmen 1</span>
+              <span id="q-label-mat" class="bg-[#161822] border border-purplePx text-purplePx px-2 py-1">Materi</span>
+              <span id="q-label-sub" class="bg-[#161822] border border-goldPx text-goldPx px-2 py-1">Submateri</span>
+            </div>
+
+            <!-- Question Text -->
+            <div id="q-text" class="text-sm sm:text-base lg:text-lg leading-relaxed text-textLight font-medium whitespace-pre-line">
+              Loading soal...
+            </div>
+
+            <!-- Options A/B/C/D -->
+            <div id="q-options" class="space-y-3 pt-1">
+              <!-- Rendered by JS -->
+            </div>
+
+            <!-- Action Buttons inside question -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-2 border-borderPx">
+              <div class="flex flex-wrap gap-2">
+                <button onclick="toggleMarkDoubt()" id="btn-doubt" class="pixel-btn bg-orangePx text-[#1a1b26] font-silk text-xs px-3 py-2 font-bold">
+                  ? RAGU-RAGU
+                </button>
+                <button onclick="toggleExplanation()" id="btn-explain" class="pixel-btn bg-cyanPx text-[#1a1b26] font-silk text-xs px-3 py-2 font-bold">
+                  💡 LIHAT PEMBAHASAN
+                </button>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="prevQuestion()" id="btn-prev" class="pixel-btn bg-cardHover text-textLight font-silk text-xs px-4 py-2">
+                  ← PREV
+                </button>
+                <button onclick="nextQuestion()" id="btn-next" class="pixel-btn bg-goldPx text-[#1a1b26] font-silk text-xs px-4 py-2 font-bold">
+                  NEXT →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Explanation Box -->
+          <div id="q-explanation-box" class="hidden-view pixel-box-cyan bg-[#161822] p-5 space-y-2">
+            <h4 class="font-silk text-xs text-cyanPx">▸ PEMBAHASAN LANGKAH DEMI LANGKAH</h4>
+            <p id="q-explanation-text" class="text-xs sm:text-sm text-textLight leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </div>
+
+        <!-- Question Grid Sidebar -->
+        <aside class="lg:col-span-4 pixel-box bg-cardDark p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-silk text-xs text-goldPx">PETA SOAL</h4>
+            <span class="text-[11px] text-textMuted" id="q-grid-count">1–50</span>
+          </div>
+          <div class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-80 overflow-y-auto pr-1" id="q-grid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-[10px] font-silk pt-2 border-t-2 border-borderPx text-textMuted">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-greenPx border border-[#0f1017] inline-block"></span> Benar</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-redPx border border-[#0f1017] inline-block"></span> Salah</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-orangePx border border-[#0f1017] inline-block"></span> Ragu-ragu</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-[#161822] border border-borderPx inline-block"></span> Belum</div>
+          </div>
+          <button onclick="showView('quiz-select')" class="pixel-btn bg-cardHover text-textLight font-silk text-xs w-full py-2">
+            GANTI LEVEL
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: QUIZ RESULT ==================== -->
+    <section id="view-quiz-result" class="hidden-view max-w-2xl mx-auto">
+      <div class="pixel-box-gold bg-cardDark p-6 sm:p-8 text-center space-y-6">
+        <div class="inline-block bg-goldPx text-[#1a1b26] font-pixel text-xs px-3 py-1.5 border-2 border-[#0f1017]">
+          MISI SELESAI!
+        </div>
+        <div>
+          <p class="font-silk text-xs text-cyanPx mb-2" id="res-diff-label">LEVEL: NORMAL</p>
+          <h2 class="font-pixel text-2xl sm:text-3xl text-goldPx" id="res-rank-title">RANK: S</h2>
+          <p class="text-xs sm:text-sm text-textMuted mt-2" id="res-rank-desc">Luar biasa! Penguasaan materi sangat solid.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="pixel-box bg-[#161822] p-3">
+            <p class="font-silk text-[10px] text-textMuted">BENAR</p>
+            <p class="font-pixel text-lg text-greenPx mt-1" id="res-correct">0</p>
+          </div>
+          <div class="pixel-box bg-[#161822] p-3">
+            <p class="font-silk text-[10px] text-textMuted">SALAH</p>
+            <p class="font-pixel text-lg text-redPx mt-1" id="res-wrong">0</p>
+          </div>
+          <div class="pixel-box bg-[#161822] p-3">
+            <p class="font-silk text-[10px] text-textMuted">AKURASI</p>
+            <p class="font-pixel text-lg text-cyanPx mt-1" id="res-accuracy">0%</p>
+          </div>
+        </div>
+
+        <div class="text-xs text-textMuted bg-[#161822] border-2 border-borderPx p-3">
+          Belum terjawab: <span id="res-unanswered" class="text-goldPx font-bold">0</span> soal
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button onclick="retryQuiz()" class="pixel-btn bg-greenPx text-[#1a1b26] font-pixel text-xs px-5 py-3">
+            ↺ ULANGI
+          </button>
+          <button onclick="showView('quiz-select')" class="pixel-btn bg-cyanPx text-[#1a1b26] font-pixel text-xs px-5 py-3">
+            PILIH LEVEL
+          </button>
+          <button onclick="showView('dashboard')" class="pixel-btn bg-cardHover text-textLight font-pixel text-xs px-5 py-3">
+            HOME
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t-4 border-borderPx bg-[#14151f] py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-textMuted">
+      <span class="font-silk">MATH QUEST • UAS MATEMATIKA PEMROGRAMAN</span>
+      <span>150 Soal Terverifikasi • Simpan Otomatis di LocalStorage</span>
+    </div>
+  </footer>
+
+  <!-- CUSTOM MODAL: RESET PROGRESS -->
+  <div id="modal-reset" class="hidden-view fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
+    <div class="pixel-box-gold bg-cardDark max-w-md w-full p-6 space-y-4">
+      <h3 class="font-pixel text-sm text-redPx">⚠ RESET PROGRES?</h3>
+      <p class="text-xs sm:text-sm text-textLight leading-relaxed">
+        Semua statistik pemain (XP, soal terjawab, akurasi, dan streak) di perangkat ini akan dihapus dan dikembalikan ke 0. Lanjutkan?
+      </p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeResetModal()" class="pixel-btn bg-cardHover text-textLight font-silk text-xs px-4 py-2">BATAL</button>
+        <button onclick="confirmResetProgress()" class="pixel-btn bg-redPx text-[#1a1b26] font-silk text-xs px-4 py-2 font-bold">YA, RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="hidden-view fixed bottom-5 right-5 z-50 pixel-box bg-[#161822] border-goldPx px-4 py-2.5 font-silk text-xs text-goldPx">
+    Pesan
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA STRUKTUR MATERI (Hierarki: Segmen -> Materi -> Submateri)
+    // =========================================================================
+    const CURRICULUM = [
+      {
+        id: 1,
+        code: "SEGMEN 1",
+        title: "Himpunan dan Operasinya",
+        color: "cyanPx",
+        accentHex: "#7dcfff",
+        summary: "Konsep dasar himpunan, jenis-jenis himpunan, operasi dasar & perampatan, serta hukum aljabar & dualitas.",
+        materi: [
+          {
+            id: "1-1",
+            title: "Konsep Dasar & Jenis Himpunan",
+            submateri: [
+              {
+                id: "1-1-1",
+                title: "Notasi, Keanggotaan, Kardinalitas, Kosong & Semesta",
+                content: `
+                  <p><strong>Himpunan</strong> adalah kumpulan objek-objek yang didefinisikan secara jelas (<em>well-defined</em>). Dilambangkan dengan huruf kapital (<span class="math-pill">A, B, C</span>) dan elemennya huruf kecil (<span class="math-pill">x, y, z</span>).</p>
+                  <div class="grid sm:grid-cols-2 gap-3 my-3">
+                    <div class="bg-[#161822] border-2 border-borderPx p-3">
+                      <p class="font-silk text-xs text-goldPx mb-1">1. Cara Tabulasi (Roster)</p>
+                      <p class="text-xs">Mendaftarkan semua anggota di dalam kurung kurawal.<br>Contoh: <span class="text-cyanPx">A = {a, i, u, e, o}</span></p>
+                    </div>
+                    <div class="bg-[#161822] border-2 border-borderPx p-3">
+                      <p class="font-silk text-xs text-goldPx mb-1">2. Notasi Pembentuk (Set-builder)</p>
+                      <p class="text-xs">Menuliskan syarat keanggotaan.<br>Contoh: <span class="text-cyanPx">A = {x | x huruf vokal abjad Latin}</span></p>
+                    </div>
+                  </div>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                    <li><strong>Keanggotaan:</strong> <span class="math-pill">x ∈ A</span> (anggota), <span class="math-pill">x ∉ A</span> (bukan anggota).</li>
+                    <li><strong>Kardinalitas:</strong> Banyak anggota himpunan berhingga, ditulis <span class="math-pill">n(A)</span> atau <span class="math-pill">|A|</span>. Contoh: A = {1,2,3,4,5} ⇒ |A| = 5.</li>
+                    <li><strong>Himpunan Kosong (∅ atau { }):</strong> Tidak memiliki anggota. Contoh: {x | x bilangan ganjil habis dibagi 2} = ∅.</li>
+                    <li><strong>Himpunan Semesta (U):</strong> Memuat seluruh objek yang sedang dibicarakan.</li>
+                  </ul>
+                `,
+                example: "Jika B = {x ∈ ℕ | x < 5}, maka B = {1, 2, 3, 4} sehingga n(B) = 4, 3 ∈ B, dan 5 ∉ B."
+              },
+              {
+                id: "1-1-2",
+                title: "Subset, Kesamaan, Saling Asing & Beririsan",
+                content: `
+                  <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Himpunan Bagian (Subset, ⊆):</strong> <span class="math-pill">A ⊆ B ⇔ (∀x, x ∈ A ⇒ x ∈ B)</span>. Himpunan kosong ∅ selalu menjadi subset setiap himpunan (∅ ⊆ A), dan A ⊆ A.</li>
+                    <li><strong>Jumlah Himpunan Bagian:</strong> Sebanyak <span class="math-pill">2ⁿ</span> dengan n = n(A).</li>
+                    <li><strong>Kesamaan Dua Himpunan (A = B):</strong> Terjadi jika dan hanya jika <span class="math-pill">A ⊆ B dan B ⊆ A</span> (anggota persis sama tanpa peduli urutan).</li>
+                    <li><strong>Saling Asing (Disjoint):</strong> Tidak punya anggota sama, ditulis <span class="math-pill">A ∩ B = ∅</span> (atau A | B).</li>
+                    <li><strong>Beririsan (Intersecting):</strong> Punya minimal satu anggota sama namun tetap ada elemen berbeda, ditulis <span class="math-pill">A ∩ B ≠ ∅</span>.</li>
+                  </ul>
+                  <div class="my-3 flex justify-center">
+                    <svg viewBox="0 0 360 120" class="w-full max-w-md bg-[#161822] border-2 border-borderPx p-2">
+                      <text x="10" y="18" fill="#7dcfff" font-size="11" font-family="Silkscreen">U</text>
+                      <circle cx="95" cy="65" r="38" fill="rgba(125,207,255,0.2)" stroke="#7dcfff" stroke-width="2"/>
+                      <circle cx="95" cy="65" r="20" fill="rgba(224,175,104,0.35)" stroke="#e0af68" stroke-width="2"/>
+                      <text x="89" y="69" fill="#e0af68" font-size="11">A</text>
+                      <text x="117" y="47" fill="#7dcfff" font-size="11">B</text>
+                      <text x="58" y="114" fill="#c0caf5" font-size="10">A ⊆ B</text>
+
+                      <circle cx="240" cy="65" r="28" fill="rgba(247,118,142,0.25)" stroke="#f7768e" stroke-width="2"/>
+                      <circle cx="310" cy="65" r="28" fill="rgba(158,206,106,0.25)" stroke="#9ece6a" stroke-width="2"/>
+                      <text x="235" y="69" fill="#f7768e" font-size="11">A</text>
+                      <text x="305" y="69" fill="#9ece6a" font-size="11">B</text>
+                      <text x="240" y="114" fill="#c0caf5" font-size="10">A ∩ B = ∅</text>
+                    </svg>
+                  </div>
+                `,
+                example: "Jika A = {1, 2}, maka jumlah seluruh himpunan bagiannya adalah 2² = 4, yaitu: ∅, {1}, {2}, {1, 2}."
+              },
+              {
+                id: "1-1-3",
+                title: "Skema Bilangan Real (ℝ, ℚ, 𝕀, ℤ, 𝕎, ℕ)",
+                content: `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm border-2 border-borderPx">
+                      <thead class="bg-[#161822] text-goldPx font-silk text-xs">
+                        <tr>
+                          <th class="border border-borderPx p-2 text-left">Himpunan</th>
+                          <th class="border border-borderPx p-2 text-left">Simbol</th>
+                          <th class="border border-borderPx p-2 text-left">Ciri / Contoh</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-borderPx p-2 font-bold">Real</td><td class="border border-borderPx p-2 text-cyanPx">ℝ</td><td class="border border-borderPx p-2">Semua titik pada garis bilangan: ℚ ∪ 𝕀 = (−∞, +∞)</td></tr>
+                        <tr><td class="border border-borderPx p-2 font-bold">Rasional</td><td class="border border-borderPx p-2 text-cyanPx">ℚ</td><td class="border border-borderPx p-2">Dapat ditulis a/b (a,b ∈ ℤ, b ≠ 0), desimal terbatas/berulang (0.5, 0.333...)</td></tr>
+                        <tr><td class="border border-borderPx p-2 font-bold">Irasional</td><td class="border border-borderPx p-2 text-cyanPx">𝕀</td><td class="border border-borderPx p-2">Tak dapat dibuat a/b, desimal tak terbatas &amp; tak berulang (√2, π, e, Φ)</td></tr>
+                        <tr><td class="border border-borderPx p-2 font-bold">Bulat</td><td class="border border-borderPx p-2 text-cyanPx">ℤ</td><td class="border border-borderPx p-2">{..., −3, −2, −1, 0, 1, 2, 3, ...}</td></tr>
+                        <tr><td class="border border-borderPx p-2 font-bold">Cacah</td><td class="border border-borderPx p-2 text-cyanPx">𝕎</td><td class="border border-borderPx p-2">Bilangan bulat tak negatif: {0, 1, 2, 3, ...}</td></tr>
+                        <tr><td class="border border-borderPx p-2 font-bold">Asli</td><td class="border border-borderPx p-2 text-cyanPx">ℕ</td><td class="border border-borderPx p-2">Bilangan bulat positif: {1, 2, 3, 4, ...}</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `,
+                example: "Hubungan inklusi: ℕ ⊆ 𝕎 ⊆ ℤ ⊆ ℚ ⊆ ℝ, sedangkan ℚ ∩ 𝕀 = ∅."
+              }
+            ]
+          },
+          {
+            id: "1-2",
+            title: "Operasi & Perampatan Himpunan",
+            submateri: [
+              {
+                id: "1-2-1",
+                title: "Gabungan, Irisan, Selisih, Komplemen & Selisih Simetris",
+                content: `
+                  <ul class="space-y-2 text-sm">
+                    <li><span class="math-pill">Gabungan (A ∪ B)</span> = {x | x ∈ A atau x ∈ B}</li>
+                    <li><span class="math-pill">Irisan (A ∩ B)</span> = {x | x ∈ A dan x ∈ B}</li>
+                    <li><span class="math-pill">Selisih (A − B)</span> = {x | x ∈ A dan x ∉ B}</li>
+                    <li><span class="math-pill">Komplemen (Aᶜ atau Ā)</span> = {x | x ∈ U dan x ∉ A}</li>
+                    <li><span class="math-pill">Selisih Simetris (A ⊕ B / A + B)</span> = (A − B) ∪ (B − A) = (A ∪ B) − (A ∩ B)</li>
+                  </ul>
+                  <div class="my-3 flex justify-center">
+                    <svg viewBox="0 0 360 110" class="w-full max-w-md bg-[#161822] border-2 border-borderPx p-2">
+                      <circle cx="80" cy="52" r="30" fill="rgba(125,207,255,0.35)" stroke="#7dcfff" stroke-width="2"/>
+                      <circle cx="115" cy="52" r="30" fill="rgba(125,207,255,0.35)" stroke="#7dcfff" stroke-width="2"/>
+                      <text x="72" y="99" fill="#c0caf5" font-size="10">A ∪ B</text>
+
+                      <circle cx="240" cy="52" r="30" fill="none" stroke="#e0af68" stroke-width="2"/>
+                      <circle cx="275" cy="52" r="30" fill="none" stroke="#e0af68" stroke-width="2"/>
+                      <path d="M 257.5 27 A 30 30 0 0 1 257.5 77 A 30 30 0 0 1 257.5 27" fill="rgba(224,175,104,0.55)"/>
+                      <text x="238" y="99" fill="#c0caf5" font-size="10">A ∩ B</text>
+                    </svg>
+                  </div>
+                `,
+                example: "Jika A = {-3, -1, 0, 2} dan B = {-1, 0, 1, 4}, maka A ∪ B = {-3, -1, 0, 1, 2, 4}, A ∩ B = {-1, 0}, dan A ⊕ B = {-3, 1, 2, 4}."
+              },
+              {
+                id: "1-2-2",
+                title: "Perkalian Kartesis (A × B) & Himpunan Kuasa P(A)",
+                content: `
+                  <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Perkalian Kartesis:</strong> <span class="math-pill">A × B = {(a, b) | a ∈ A dan b ∈ B}</span>. Tidak bersifat komutatif (<span class="text-redPx">A × B ≠ B × A</span> kecuali A = B atau salah satu kosong).</li>
+                    <li><strong>Kardinalitas Kartesis:</strong> <span class="math-pill">n(A × B) = n(A) × n(B)</span>.</li>
+                    <li><strong>Himpunan Kuasa (Power Set):</strong> Himpunan semua subset dari A, ditulis <span class="math-pill">P(A)</span> atau <span class="math-pill">2ᴬ</span> dengan <span class="math-pill">|P(A)| = 2ⁿ</span>.</li>
+                  </ul>
+                `,
+                example: "Jika C = ∅, maka n(C) = 0, P(C) = {∅}, dan |P(C)| = 2⁰ = 1."
+              },
+              {
+                id: "1-2-3",
+                title: "Perampatan Himpunan (⋃, ⋂, ∏, ⨁)",
+                content: `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-xs border-2 border-borderPx">
+                      <thead class="bg-[#161822] text-goldPx font-silk">
+                        <tr>
+                          <th class="border border-borderPx p-2 text-left">Operasi</th>
+                          <th class="border border-borderPx p-2 text-left">Notasi</th>
+                          <th class="border border-borderPx p-2 text-left">Syarat Keanggotaan</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-borderPx p-2">Gabungan Terampatkan</td><td class="border border-borderPx p-2 text-cyanPx">⋃ᵢ₌₁ⁿ Aᵢ</td><td class="border border-borderPx p-2">x ∈ Aᵢ untuk sekurang-kurangnya satu i</td></tr>
+                        <tr><td class="border border-borderPx p-2">Irisan Terampatkan</td><td class="border border-borderPx p-2 text-cyanPx">⋂ᵢ₌₁ⁿ Aᵢ</td><td class="border border-borderPx p-2">x ∈ Aᵢ untuk seluruh indeks i</td></tr>
+                        <tr><td class="border border-borderPx p-2">Kartesis Terampatkan</td><td class="border border-borderPx p-2 text-cyanPx">∏ᵢ₌₁ⁿ Aᵢ</td><td class="border border-borderPx p-2">Tupel-n (a₁, a₂, ..., aₙ) dengan aᵢ ∈ Aᵢ</td></tr>
+                        <tr><td class="border border-borderPx p-2">Beda Setangkup Terampatkan</td><td class="border border-borderPx p-2 text-cyanPx">⨁ᵢ₌₁ⁿ Aᵢ</td><td class="border border-borderPx p-2">x muncul pada sejumlah <strong class="text-goldPx">ganjil</strong> indeks i</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `,
+                example: "A₁={-2,-1,0}, A₂={-2,-1,0,1,2}, A₃={-1,0,1} ⇒ ⨁Aᵢ = {-1, 0, 2} karena -1, 0 muncul 3× (ganjil) dan 2 muncul 1× (ganjil)."
+              }
+            ]
+          },
+          {
+            id: "1-3",
+            title: "Aljabar Himpunan & Dualitas",
+            submateri: [
+              {
+                id: "1-3-1",
+                title: "12 Hukum Aljabar Himpunan",
+                content: `
+                  <div class="grid sm:grid-cols-2 gap-2 text-xs">
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">1. Identitas:</strong> A ∪ ∅ = A | A ∩ U = A</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">2. Dominasi:</strong> A ∪ U = U | A ∩ ∅ = ∅</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">3. Komplemen:</strong> A ∪ Aᶜ = U | A ∩ Aᶜ = ∅</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">4. Semesta &amp; Kosong:</strong> Uᶜ = ∅ | ∅ᶜ = U</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">5. Idempoten:</strong> A ∪ A = A | A ∩ A = A</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">6. Involusi:</strong> (Aᶜ)ᶜ = A</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">7. Komutatif:</strong> A ∪ B = B ∪ A | A ∩ B = B ∩ A</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">8. Asosiatif:</strong> (A∪B)∪C = A∪(B∪C)</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">9. Distributif:</strong> A∩(B∪C) = (A∩B)∪(A∩C)</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">10. De Morgan:</strong> (A∪B)ᶜ = Aᶜ∩Bᶜ | (A∩B)ᶜ = Aᶜ∪Bᶜ</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">11. Penyerapan:</strong> A∪(A∩B) = A | A∩(A∪B) = A</div>
+                    <div class="bg-[#161822] border border-borderPx p-2"><strong class="text-goldPx">12. Beda:</strong> A \\ B = A ∩ Bᶜ | (A\\B)ᶜ = Aᶜ ∪ B</div>
+                  </div>
+                `,
+                example: "Bukti A ∪ (Aᶜ ∩ B) = (A ∪ Aᶜ) ∩ (A ∪ B) [Distributif] = U ∩ (A ∪ B) [Komplemen] = A ∪ B [Identitas]."
+              },
+              {
+                id: "1-3-2",
+                title: "Prinsip Dualitas",
+                content: `
+                  <p class="text-sm">Dari setiap kesamaan aljabar himpunan yang benar, kita dapat menurunkan dual-nya dengan menukar operator dan elemen netral secara simultan:</p>
+                  <div class="bg-[#161822] border-2 border-cyanPx p-4 text-center font-silk text-sm text-goldPx my-3">
+                    ∪ ↔ ∩ &nbsp;&nbsp; dan &nbsp;&nbsp; ∅ ↔ U
+                  </div>
+                  <p class="text-xs text-textMuted">Analogi: aturan lalu lintas AS (kanan/kiri) dan Inggris (kiri/kanan) yang simetris dan ekuivalen secara hukum.</p>
+                `,
+                example: "Dual dari E = A ∩ (A ∪ B) adalah E* = A ∪ (A ∩ B). Dual dari G = (A ∩ U) ∪ ∅ adalah G* = (A ∪ ∅) ∩ U."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "SEGMEN 2",
+        title: "Relasi",
+        color: "purplePx",
+        accentHex: "#bb9af7",
+        summary: "Definisi, representasi graf berarah, operasi/invers/komposisi relasi, serta sifat refleksif, simetris, anti-simetris, transitif, dan ekuivalen.",
+        materi: [
+          {
+            id: "2-1",
+            title: "Dasar & Representasi Relasi",
+            submateri: [
+              {
+                id: "2-1-1",
+                title: "Definisi & Cara Menyajikan Relasi",
+                content: `
+                  <p class="text-sm">Relasi <strong>R</strong> dari A ke B adalah subhimpunan dari perkalian Kartesius: <span class="math-pill">R ⊆ A × B</span>. Jika A = B, disebut relasi pada himpunan A.</p>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm mt-2">
+                    <li><strong>Diagram Panah:</strong> Dua kurva tertutup dihubungkan anak panah.</li>
+                    <li><strong>Himpunan Pasangan Berurutan:</strong> R = {(1,2), (2,4), (3,6)}.</li>
+                    <li><strong>Diagram Kartesius:</strong> Titik (x, y) pada sumbu mendatar A dan tegak B.</li>
+                    <li><strong>Graf Berarah (khusus R ⊆ A × A):</strong> Terdiri dari <em>simpul (vertex/node)</em>, <em>busur berarah (arc)</em>, dan <em>gelang (loop)</em> untuk pasangan (a,a).</li>
+                  </ul>
+                  <div class="my-3 flex justify-center">
+                    <svg viewBox="0 0 260 100" class="w-full max-w-xs bg-[#161822] border-2 border-borderPx p-2">
+                      <defs>
+                        <marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                          <path d="M0,0 L6,3 L0,6 Z" fill="#7dcfff"/>
+                        </marker>
+                      </defs>
+                      <path d="M 60 35 C 35 10, 35 65, 60 55" fill="none" stroke="#e0af68" stroke-width="2" marker-end="url(#arr)"/>
+                      <line x1="88" y1="45" x2="165" y2="45" stroke="#7dcfff" stroke-width="2" marker-end="url(#arr)"/>
+                      <circle cx="70" cy="45" r="18" fill="#24283b" stroke="#7dcfff" stroke-width="2"/>
+                      <text x="66" y="50" fill="#c0caf5" font-size="13">1</text>
+                      <circle cx="185" cy="45" r="18" fill="#24283b" stroke="#7dcfff" stroke-width="2"/>
+                      <text x="181" y="50" fill="#c0caf5" font-size="13">2</text>
+                      <text x="20" y="88" fill="#e0af68" font-size="10">loop (1,1)</text>
+                      <text x="112" y="36" fill="#7dcfff" font-size="10">arc (1,2)</text>
+                    </svg>
+                  </div>
+                `,
+                example: "Jika R = {(1,1), (1,2)} pada A={1,2}, simpul 1 memiliki loop ke dirinya sendiri dan busur berarah ke simpul 2."
+              },
+              {
+                id: "2-1-2",
+                title: "Komponen Relasi: Domain, Kodomain & Range",
+                content: `
+                  <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Domain (D_R):</strong> Seluruh anggota himpunan asal A (meskipun ada anggota yang tidak punya pasangan di B).</li>
+                    <li><strong>Kodomain (K_R):</strong> Seluruh anggota himpunan kawan B.</li>
+                    <li><strong>Range (R_R):</strong> Himpunan bagian dari B yang benar-benar memiliki pasangan di A: <span class="math-pill">R_R = {y ∈ B | (x, y) ∈ R untuk suatu x ∈ A}</span>.</li>
+                  </ul>
+                `,
+                example: "A = {1,3,5}, B = {2,4,6,8}, R = {(1,2),(1,4),(3,6)}. Maka Domain = {1,3,5}, Kodomain = {2,4,6,8}, Range = {2,4,6}."
+              }
+            ]
+          },
+          {
+            id: "2-2",
+            title: "Operasi, Invers & Komposisi Relasi",
+            submateri: [
+              {
+                id: "2-2-1",
+                title: "Operasi Himpunan pada Relasi",
+                content: `
+                  <p class="text-sm">Karena relasi adalah himpunan (subset dari A × B), maka seluruh operasi himpunan berlaku pada dua relasi R₁, R₂ dari A ke B:</p>
+                  <p class="font-mono text-cyanPx text-sm bg-[#161822] p-3 border border-borderPx my-2">
+                    R₁ ∪ R₂ &nbsp;|&nbsp; R₁ ∩ R₂ &nbsp;|&nbsp; R₁ − R₂ &nbsp;|&nbsp; R₁ ⊕ R₂ &nbsp;|&nbsp; R₁ᶜ
+                  </p>
+                `,
+                example: "R₁ = {(1,1),(2,2)}, R₂ = {(1,1),(1,2)} ⇒ R₁ ∩ R₂ = {(1,1)}, R₁ − R₂ = {(2,2)}."
+              },
+              {
+                id: "2-2-2",
+                title: "Invers Relasi (R⁻¹)",
+                content: `
+                  <p class="text-sm">Membalik urutan setiap pasangan terurut: <span class="math-pill">R⁻¹ = {(b, a) ∈ B × A | (a, b) ∈ R}</span>.</p>
+                  <ul class="list-disc pl-5 space-y-1.5 text-sm mt-2">
+                    <li><span class="math-pill">Dom(R⁻¹) = Ran(R)</span> dan <span class="math-pill">Ran(R⁻¹) = Dom(R)</span>.</li>
+                    <li><strong>Involusi:</strong> (R⁻¹)⁻¹ = R</li>
+                    <li><strong>Distribusi:</strong> (R₁ ∪ R₂)⁻¹ = R₁⁻¹ ∪ R₂⁻¹ (juga berlaku untuk ∩, −, komplemen).</li>
+                    <li><strong>Invers Komposisi:</strong> <span class="text-goldPx font-bold">(S ∘ R)⁻¹ = R⁻¹ ∘ S⁻¹</span> (urutan berbalik!).</li>
+                  </ul>
+                `,
+                example: "R = {(2,4), (3,9)} ('a habis membagi b') ⇒ R⁻¹ = {(4,2), (9,3)} ('b kelipatan dari a')."
+              },
+              {
+                id: "2-2-3",
+                title: "Komposisi Relasi (R₁ ∘ R₂)",
+                content: `
+                  <p class="text-sm">Jika R₁ ⊆ A × B dan R₂ ⊆ B × C, komposisi R₁ dilanjutkan R₂ didefinisikan sebagai:</p>
+                  <div class="bg-[#161822] border border-cyanPx p-3 text-center text-sm text-cyanPx font-mono my-2">
+                    R₁ ∘ R₂ = {(a, c) | ∃b ∈ B, (a, b) ∈ R₁ dan (b, c) ∈ R₂}
+                  </div>
+                `,
+                example: "R₁ = {(1,4),(2,5)} dan R₂ = {(4,8),(5,7),(5,10)} ⇒ R₁ ∘ R₂ = {(1,8), (2,7), (2,10)}."
+              }
+            ]
+          },
+          {
+            id: "2-3",
+            title: "Sifat-Sifat Relasi",
+            submateri: [
+              {
+                id: "2-3-1",
+                title: "Refleksif vs Non-refleksif vs Irrefleksif vs Tidak Irrefleksif",
+                content: `
+                  <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Refleksif:</strong> ∀a ∈ A, (a,a) ∈ R (semua simpul punya loop).</li>
+                    <li><strong>Non-refleksif:</strong> ∃a ∈ A, (a,a) ∉ R (minimal satu simpul tanpa loop).</li>
+                    <li><strong>Irrefleksif:</strong> ∀a ∈ A, (a,a) ∉ R (sama sekali tidak boleh ada loop).</li>
+                    <li><strong>Tidak Irrefleksif:</strong> ∃a ∈ A, (a,a) ∈ R (minimal satu simpul punya loop).</li>
+                  </ul>
+                `,
+                example: "Pada A={1,2,3}, R={(1,1),(2,3)} bersifat non-refleksif sekaligus tidak irrefleksif."
+              },
+              {
+                id: "2-3-2",
+                title: "Simetris vs Tidak Simetris vs Anti-simetris",
+                content: `
+                  <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Simetris:</strong> Jika (a,b) ∈ R maka (b,a) ∈ R (panah selalu 2 arah; loop sah).</li>
+                    <li><strong>Tidak Simetris:</strong> Ada (a,b) ∈ R tapi (b,a) ∉ R.</li>
+                    <li><strong>Anti-simetris:</strong> Jika (a,b) ∈ R dan (b,a) ∈ R maka a = b (tidak boleh 2 arah untuk a ≠ b; loop tetap boleh).</li>
+                    <li class="text-goldPx"><strong>Catatan Penting:</strong> Suatu relasi bisa <em>simetris sekaligus anti-simetris</em> (misal hanya berisi loop seperti {(a,a),(b,b)} atau himpunan kosong).</li>
+                  </ul>
+                `,
+                example: "R = {(1,2),(2,1),(2,3)} tidak simetris (karena tidak ada (3,2)) dan tidak anti-simetris (karena ada (1,2) dan (2,1))."
+              },
+              {
+                id: "2-3-3",
+                title: "Transitif & Relasi Ekuivalen",
+                content: `
+                  <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Transitif:</strong> Jika (a,b) ∈ R dan (b,c) ∈ R, maka (a,c) ∈ R.</li>
+                    <li><strong>Relasi Ekuivalen:</strong> Memenuhi ketiga sifat sekaligus: <span class="text-greenPx font-bold">Refleksif + Simetris + Transitif</span>. Jika satu saja gagal, maka bukan ekuivalen.</li>
+                  </ul>
+                `,
+                example: "Pada A={1,2,3}, R = A × A (semua 9 pasangan ada) pasti merupakan relasi ekuivalen."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "SEGMEN 3",
+        title: "Fungsi",
+        color: "greenPx",
+        accentHex: "#9ece6a",
+        summary: "Definisi formal fungsi, representasi (termasuk kode Python), jenis injektif/surjektif/bijektif, invers, dan komposisi fungsi.",
+        materi: [
+          {
+            id: "3-1",
+            title: "Definisi & Jenis-Jenis Fungsi",
+            submateri: [
+              {
+                id: "3-1-1",
+                title: "Definisi Formal & Representasi (Termasuk Python)",
+                content: `
+                  <p class="text-sm">Relasi biner f dari A ke B adalah fungsi jika dan hanya jika setiap anggota A dipetakan ke <strong>tepat satu</strong> anggota B:</p>
+                  <div class="bg-[#161822] border border-greenPx p-3 text-center text-greenPx font-mono text-sm my-2">
+                    ∀a ∈ A, ∃!b ∈ B sehingga f(a) = b
+                  </div>
+                  <p class="text-sm"><em>a</em> disebut <strong>pra-image</strong>, <em>b = f(a)</em> disebut <strong>bayangan/image</strong>. Syarat wajib: (1) Domain A tidak boleh ada yang kosong, (2) Panah dari A tidak boleh bercabang.</p>
+                  <p class="text-sm mt-2"><strong>4 Representasi:</strong> Tupel/pasangan terurut, formula (f(x)=2x+10), kata-kata, dan kode program Python:</p>
+                  <pre class="bg-[#161822] border border-borderPx p-3 text-xs text-cyanPx overflow-x-auto mt-1">def f(x):
+    return x**2 + 2*x + 10</pre>
+                `,
+                example: "Pada himpunan mahasiswa Polines: pemetaan ke NIM adalah fungsi (unik & setiap mhs punya 1 NIM), sedangkan pemetaan ke anak bukan fungsi."
+              },
+              {
+                id: "3-1-2",
+                title: "Jenis Fungsi: Injektif, Surjektif & Bijektif",
+                content: `
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-xs sm:text-sm border-2 border-borderPx">
+                      <thead class="bg-[#161822] text-goldPx font-silk text-xs">
+                        <tr>
+                          <th class="border border-borderPx p-2 text-left">Jenis</th>
+                          <th class="border border-borderPx p-2 text-left">Definisi Formal</th>
+                          <th class="border border-borderPx p-2 text-left">Ciri Visual</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-borderPx p-2 font-bold text-cyanPx">Injektif (1-1)</td><td class="border border-borderPx p-2">a₁ ≠ a₂ ⇒ f(a₁) ≠ f(a₂)</td><td class="border border-borderPx p-2">Tidak ada 2 panah menunjuk elemen B sama (boleh sisa di B)</td></tr>
+                        <tr><td class="border border-borderPx p-2 font-bold text-orangePx">Surjektif (Pada/Onto)</td><td class="border border-borderPx p-2">Range = Kodomain (∀b∈B, ∃a∈A, f(a)=b)</td><td class="border border-borderPx p-2">Semua elemen B terkena panah (tidak ada sisa di B)</td></tr>
+                        <tr><td class="border border-borderPx p-2 font-bold text-greenPx">Bijektif</td><td class="border border-borderPx p-2">Injektif sekaligus Surjektif</td><td class="border border-borderPx p-2">Pasangan tepat 1-1, |A| = |B| (untuk berhingga)</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `,
+                example: "Pada f: ℝ → ℝ, f(x) = x³ adalah bijektif, sedangkan f(x) = x² bukan injektif (f(-2)=f(2)=4) dan bukan surjektif (negatif tak tercapai)."
+              }
+            ]
+          },
+          {
+            id: "3-2",
+            title: "Invers & Komposisi Fungsi",
+            submateri: [
+              {
+                id: "3-2-1",
+                title: "Invers Fungsi (f⁻¹)",
+                content: `
+                  <p class="text-sm">Fungsi invers <span class="math-pill">f⁻¹ : B → A</span> didefinisikan dengan <span class="math-pill">f⁻¹(b) = a ⇔ f(a) = b</span>.</p>
+                  <div class="bg-[#161822] border-2 border-redPx p-3 text-xs sm:text-sm my-2">
+                    <strong class="text-redPx">SYARAT MUTLAK:</strong> Suatu fungsi <em>invertible</em> (memiliki invers) jika dan hanya jika fungsi tersebut <strong>BIJEKTIF</strong> (injektif sekaligus surjektif).
+                  </div>
+                `,
+                example: "f = {(1,v),(2,w),(3,u)} bijektif ⇒ f⁻¹ = {(v,1),(w,2),(u,3)}."
+              },
+              {
+                id: "3-2-2",
+                title: "Komposisi Fungsi & Tabel Sifat",
+                content: `
+                  <p class="text-sm">Jika g: A → B dan f: B → C, maka <span class="math-pill">(f ∘ g)(a) = f(g(a))</span> (kerjakan <strong>g</strong> dulu, lalu <strong>f</strong>). Syarat terdefinisi: <span class="math-pill">Range(g) ⊆ Domain(f)</span>.</p>
+                  <div class="overflow-x-auto mt-3">
+                    <table class="w-full text-xs border-2 border-borderPx">
+                      <thead class="bg-[#161822] text-goldPx font-silk">
+                        <tr>
+                          <th class="border border-borderPx p-2 text-left">g : A → B</th>
+                          <th class="border border-borderPx p-2 text-left">f : B → C</th>
+                          <th class="border border-borderPx p-2 text-left">f ∘ g : A → C</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr><td class="border border-borderPx p-2">Injektif</td><td class="border border-borderPx p-2">Injektif</td><td class="border border-borderPx p-2 text-greenPx font-bold">Pasti Injektif</td></tr>
+                        <tr><td class="border border-borderPx p-2">Surjektif</td><td class="border border-borderPx p-2">Surjektif</td><td class="border border-borderPx p-2 text-greenPx font-bold">Pasti Surjektif</td></tr>
+                        <tr><td class="border border-borderPx p-2">Bijektif</td><td class="border border-borderPx p-2">Bijektif</td><td class="border border-borderPx p-2 text-greenPx font-bold">Pasti Bijektif</td></tr>
+                        <tr><td class="border border-borderPx p-2">Injektif</td><td class="border border-borderPx p-2">Surjektif (tdk injektif)</td><td class="border border-borderPx p-2 text-orangePx">Belum Tentu</td></tr>
+                        <tr><td class="border border-borderPx p-2">Surjektif (tdk injektif)</td><td class="border border-borderPx p-2">Injektif</td><td class="border border-borderPx p-2 text-redPx">Tidak Injektif, Belum Tentu Surjektif</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                `,
+                example: "Jika g(x) = x + 4 dan f(x) = x² − 2, maka (f ∘ g)(x) = (x + 4)² − 2 = x² + 8x + 14."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "SEGMEN 4",
+        title: "Aplikasi UAS & Logika Kuantor",
+        color: "orangePx",
+        accentHex: "#ff9e64",
+        summary: "Prinsip Inklusi-Eksklusi 2 & 3 himpunan, logika simbolis berkuantor (∀, ∃), dan studi kasus komposisi fungsi berantai.",
+        materi: [
+          {
+            id: "4-1",
+            title: "Inklusi-Eksklusi & Pemodelan",
+            submateri: [
+              {
+                id: "4-1-1",
+                title: "Prinsip Inklusi-Eksklusi (2 & 3 Himpunan)",
+                content: `
+                  <div class="space-y-2 text-sm">
+                    <div class="bg-[#161822] border border-borderPx p-3 font-mono text-cyanPx">
+                      <strong>2 Himpunan:</strong> |A ∪ B| = |A| + |B| − |A ∩ B|
+                    </div>
+                    <div class="bg-[#161822] border border-borderPx p-3 font-mono text-goldPx text-xs sm:text-sm">
+                      <strong>3 Himpunan:</strong> |A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|
+                    </div>
+                  </div>
+                `,
+                example: "100 mahasiswa: Python=55, Java=48, C++=42, P∩J=20, P∩C=18, J∩C=15 ⇒ 100 = 145 − 53 + x ⇒ x = 8 mahasiswa kuasai ketiganya."
+              },
+              {
+                id: "4-1-2",
+                title: "Logika Simbolis & Kuantor (∀, ∃)",
+                content: `
+                  <ul class="list-disc pl-5 space-y-2 text-sm">
+                    <li><strong>Kuantor Universal (∀):</strong> "Untuk setiap / semua". Benar hanya jika berlaku untuk seluruh elemen semesta.</li>
+                    <li><strong>Kuantor Eksistensial (∃):</strong> "Terdapat / ada minimal satu". Benar jika ada minimal 1 contoh yang memenuhi.</li>
+                    <li>Langkah menerjemahkan: (1) Tentukan semesta pembicaraan U, (2) Definisikan predikat P(x), Q(x), (3) Susun dengan kuantor &amp; perangkai logika (→, ∧, ∨, ¬).</li>
+                  </ul>
+                `,
+                example: "Pernyataan '∀x ∈ ℤ, ∃y ∈ ℤ, x·y = 1' bernilai SALAH. Counterexample: ambil x = 2, tidak ada bilangan bulat y sehingga 2y = 1 (y = 1/2 ∉ ℤ)."
+              },
+              {
+                id: "4-1-3",
+                title: "Studi Kasus Komposisi Fungsi Berantai",
+                content: `
+                  <p class="text-sm">Contoh <strong>PT. Logistik Cepat Nusantara</strong>:</p>
+                  <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm mt-2">
+                    <li><strong>f (Berat → Kategori):</strong> ≥20kg=Kargo, 10–19kg=Besar, 3–9kg=Sedang, &lt;3kg=Kecil.</li>
+                    <li><strong>g (Kategori → Biaya):</strong> Kargo=Rp150.000, Besar=Rp90.000, Sedang=Rp45.000, Kecil=Rp20.000.</li>
+                    <li><strong>Sifat:</strong> <em>f</em> surjektif tetapi tidak injektif (22kg &amp; 28kg sama-sama Kargo). <em>g</em> bijektif (1-1 ke biaya unik). Akibatnya <em>g ∘ f</em> tidak injektif (sesuai tabel sifat komposisi).</li>
+                  </ul>
+                `,
+                example: "Untuk Rina (5 kg): (g ∘ f)(5) = g(f(5)) = g(Sedang) = Rp45.000."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANK SOAL DETERMINISTIK: 50 NORMAL, 50 SULIT, 50 SANGAT SULIT (TOTAL 150)
+    //    Dirancang dengan standar penalaran UTBK & variasi kunci jawaban A/B/C/D
+    // =========================================================================
+    function buildQuestionBank() {
+      const normal = [];
+      const sulit = [];
+      const sangat_sulit = [];
+
+      // Helper push dengan rotasi posisi kunci jawaban yang deterministik & seimbang
+      const add = (arr, seg, mat, sub, q, opts, correctIdx, exp) => {
+        const shift = (arr.length * 3 + seg) % 4;
+        const rotatedOpts = [0, 1, 2, 3].map(i => opts[(i - shift + 4) % 4]);
+        const newAns = (correctIdx + shift) % 4;
+        arr.push({
+          id: arr.length + 1,
+          seg, mat, sub, q,
+          options: rotatedOpts,
+          answer: newAns,
+          explanation: exp
+        });
+      };
+
+      // =======================================================================
+      // A. NORMAL (50 SOAL): Aplikasi Konsep & Penalaran Dasar (1-2 Langkah)
+      //    Segmen 1: 15 | Segmen 2: 12 | Segmen 3: 13 | Segmen 4: 10
+      // =======================================================================
+
+      // --- NORMAL: SEGMEN 1 (15 Soal) ---
+      add(normal, 1, "Konsep Dasar & Jenis Himpunan", "Notasi & Keanggotaan",
+        "Diberikan himpunan P = {x ∈ ℤ | −3 < x ≤ 4 dan x bilangan ganjil}. Banyaknya anggota dari himpunan P adalah...",
+        ["2", "3", "4", "5"], 1,
+        "Bilangan bulat di antara −3 (tidak ikut) dan 4 (ikut) adalah {−2, −1, 0, 1, 2, 3, 4}.\nYang ganjil adalah P = {−1, 1, 3}, sehingga n(P) = 3."
+      );
+      add(normal, 1, "Konsep Dasar & Jenis Himpunan", "Notasi & Keanggotaan",
+        "Jika A = {1, {2}, {1, 2}}, manakah pernyataan keanggotaan atau subset berikut yang BERNILAI BENAR?",
+        ["2 ∈ A", "{1} ∈ A", "{2} ∈ A", "{1, 2} ⊄ A dan {1, 2} ∉ A"], 2,
+        "Elemen langsung dari A ada 3: yaitu 1, {2}, dan {1, 2}.\nOleh karena itu {2} ∈ A bernilai benar (sedangkan 2 ∉ A dan {1} ∉ A)."
+      );
+      add(normal, 1, "Konsep Dasar & Jenis Himpunan", "Himpunan Kosong & Semesta",
+        "Manakah di antara himpunan berikut yang memiliki kardinalitas TEPAT sama dengan 1?",
+        ["∅", "{∅, {∅}}", "{x ∈ ℕ | x² = 2}", "{x ∈ 𝕎 | x < 1}"], 3,
+        "Bilangan cacah (𝕎) yang kurang dari 1 hanyalah 0, sehingga himpunannya {0} dengan kardinalitas 1.\nCatatan: |∅| = 0, |{∅, {∅}}| = 2, dan tidak ada bilangan asli yang kuadratnya 2."
+      );
+      add(normal, 1, "Konsep Dasar & Jenis Himpunan", "Himpunan Bagian (Subset)",
+        "Diketahui A = {x ∈ ℕ | x faktor positif dari 6}. Banyaknya seluruh himpunan bagian dari A adalah...",
+        ["8", "12", "16", "32"], 2,
+        "Faktor positif dari 6 adalah {1, 2, 3, 6}, jadi n(A) = 4.\nBanyak seluruh himpunan bagian = 2⁴ = 16."
+      );
+      add(normal, 1, "Konsep Dasar & Jenis Himpunan", "Himpunan Bagian (Subset)",
+        "Jika suatu himpunan B memiliki tepat 31 himpunan bagian tak kosong (non-empty subset), berapakah nilai n(B)?",
+        ["4", "5", "6", "15"], 1,
+        "Total himpunan bagian termasuk ∅ adalah 31 + 1 = 32.\nKarena 2ⁿ = 32, maka n(B) = 5."
+      );
+      add(normal, 1, "Konsep Dasar & Jenis Himpunan", "Skema Bilangan Real",
+        "Perhatikan pernyataan tentang himpunan bilangan:\n(1) 0,121212... ∈ ℚ\n(2) √9 ∈ 𝕀\n(3) ℕ ⊆ 𝕎 ⊆ ℤ\nPernyataan yang benar adalah...",
+        ["(1) saja", "(1) dan (3)", "(2) dan (3)", "(1), (2), dan (3)"], 1,
+        "0,121212... adalah desimal berulang sehingga rasional (ℚ). √9 = 3 adalah bilangan asli/rasional (bukan 𝕀). Dan inklusi ℕ ⊆ 𝕎 ⊆ ℤ benar."
+      );
+      add(normal, 1, "Operasi & Perampatan Himpunan", "Operasi Dasar Himpunan",
+        "Diberikan U = {1, 2, 3, 4, 5, 6, 7, 8}, A = {1, 2, 4, 6}, dan B = {2, 3, 5, 6}. Nilai dari n((A ∪ B)ᶜ) adalah...",
+        ["1", "2", "3", "4"], 1,
+        "A ∪ B = {1, 2, 3, 4, 5, 6}.\nKomplemennya terhadap U adalah (A ∪ B)ᶜ = {7, 8}, sehingga jumlah anggotanya 2."
+      );
+      add(normal, 1, "Operasi & Perampatan Himpunan", "Operasi Dasar Himpunan",
+        "Diketahui A = {−4, −2, 0, 2, 4} dan B = {−2, −1, 0, 1, 2}. Himpunan (A − B) ∪ (B − A) adalah...",
+        ["{−2, 0, 2}", "{−4, −1, 1, 4}", "{−4, 4}", "{−4, −2, −1, 0, 1, 2, 4}"], 1,
+        "A − B = {−4, 4} dan B − A = {−1, 1}.\nGabungannya (selisih simetris A ⊕ B) adalah {−4, −1, 1, 4}."
+      );
+      add(normal, 1, "Operasi & Perampatan Himpunan", "Operasi Dasar Himpunan",
+        "Jika A = {x ∈ ℕ | x kelipatan 2 ≤ 12} dan B = {x ∈ ℕ | x kelipatan 3 ≤ 12}, maka jumlah anggota A ⊕ B adalah...",
+        ["4", "5", "6", "8"], 2,
+        "A = {2, 4, 6, 8, 10, 12} dan B = {3, 6, 9, 12}.\nIrisannya {6, 12}. Maka A ⊕ B = {2, 4, 8, 10, 3, 9} berjumlah 6 anggota."
+      );
+      add(normal, 1, "Operasi & Perampatan Himpunan", "Operasi Dasar Himpunan",
+        "Jika A ⊆ B, maka hasil dari operasi A ∩ (B − A) pasti sama dengan...",
+        ["A", "B", "∅", "B − A"], 2,
+        "B − A hanya berisi elemen di B yang BUKAN anggota A.\nMaka irisan A dengan B − A tidak mungkin punya anggota sama (∅)."
+      );
+      add(normal, 1, "Operasi & Perampatan Himpunan", "Perkalian Kartesis",
+        "Diketahui A × B = {(1, x), (1, y), (2, x), (2, y), (3, x), (3, y)}. Maka hasil dari B × A memiliki...",
+        ["3 pasangan dengan elemen pertama dari A", "6 pasangan dengan elemen pertama ∈ {x, y}", "6 pasangan yang identik dengan A × B", "9 pasangan terurut"], 1,
+        "A = {1, 2, 3} dan B = {x, y}. Maka n(B × A) = 2 × 3 = 6 pasangan terurut dengan elemen pertama selalu berasal dari B = {x, y}."
+      );
+      add(normal, 1, "Operasi & Perampatan Himpunan", "Perkalian Kartesis",
+        "Jika n(A) = 4, n(B) = 5, dan diketahui A ∩ B = ∅, maka banyaknya anggota (A × B) ∪ (B × A) adalah...",
+        ["20", "36", "40", "45"], 2,
+        "Karena A ∩ B = ∅, maka tidak ada pasangan (a, b) yang identik di A × B dan B × A.\nTotal anggota = n(A×B) + n(B×A) = 20 + 20 = 40."
+      );
+      add(normal, 1, "Operasi & Perampatan Himpunan", "Himpunan Kuasa P(A)",
+        "Jika A = {1, 2} dan B = {∅}, berapakah nilai dari |P(A) × P(B)|?",
+        ["4", "6", "8", "16"], 2,
+        "|P(A)| = 2² = 4 dan |P(B)| = 2¹ = 2 (karena B punya 1 elemen yaitu ∅).\nMaka |P(A) × P(B)| = 4 × 2 = 8."
+      );
+      add(normal, 1, "Aljabar Himpunan & Dualitas", "12 Hukum Aljabar Himpunan",
+        "Bentuk paling sederhana dari ekspresi (A ∪ Aᶜ) ∩ (B ∪ ∅) menggunakan hukum aljabar himpunan adalah...",
+        ["A", "B", "U", "∅"], 1,
+        "A ∪ Aᶜ = U (Komplemen) dan B ∪ ∅ = B (Identitas).\nMaka U ∩ B = B (Identitas)."
+      );
+      add(normal, 1, "Aljabar Himpunan & Dualitas", "Prinsip Dualitas",
+        "Hukum dual dari identitas A ∩ (B ∪ ∅) = A ∩ B adalah...",
+        ["A ∪ (B ∩ U) = A ∪ B", "A ∪ (B ∪ ∅) = A ∪ B", "A ∩ (B ∩ U) = A ∩ B", "Aᶜ ∪ (B ∩ U) = Aᶜ ∪ B"], 0,
+        "Prinsip dualitas menukar ∩ ↔ ∪ dan ∅ ↔ U secara serentak: A ∪ (B ∩ U) = A ∪ B."
+      );
+
+      // --- NORMAL: SEGMEN 2 (12 Soal) ---
+      add(normal, 2, "Dasar & Representasi Relasi", "Definisi Relasi",
+        "Diberikan A = {1, 2, 3} dan B = {2, 4, 6}. Relasi R dari A ke B didefinisikan oleh y = 2x. Pasangan yang termasuk dalam R adalah...",
+        ["{(1, 2), (2, 4), (3, 6)}", "{(2, 1), (4, 2), (6, 3)}", "{(1, 2), (2, 4)}", "{(1, 4), (2, 6)}"], 0,
+        "Substitusi x ∈ A ke y = 2x: x=1 ⇒ y=2, x=2 ⇒ y=4, x=3 ⇒ y=6.\nSeluruh nilai y ada di B, jadi R = {(1, 2), (2, 4), (3, 6)}."
+      );
+      add(normal, 2, "Dasar & Representasi Relasi", "Definisi Relasi",
+        "Diberikan A = {1, 2, 3} dan B = {1, 2, 3, 4}. Relasi R didefinisikan: xRy jika dan hanya jika x + y = 5. Banyak anggota R adalah...",
+        ["2", "3", "4", "5"], 1,
+        "Pasangan (x, y) ∈ A × B dengan x + y = 5 adalah: (1, 4), (2, 3), dan (3, 2).\nJadi n(R) = 3."
+      );
+      add(normal, 2, "Dasar & Representasi Relasi", "Komponen Relasi",
+        "Jika R = {(a, 1), (a, 3), (c, 2)} merupakan relasi dari A = {a, b, c, d} ke B = {1, 2, 3, 4}, maka selisih antara Kodomain dan Range (K_R − R_R) adalah...",
+        ["{b, d}", "{4}", "{1, 2, 3}", "{a, c}"], 1,
+        "Kodomain K_R = {1, 2, 3, 4} dan Range R_R = {1, 2, 3}.\nMaka K_R − R_R = {4}."
+      );
+      add(normal, 2, "Dasar & Representasi Relasi", "Graf Berarah",
+        "Pada graf berarah dari R = {(1, 1), (1, 2), (2, 1), (2, 3), (3, 3)} pada {1, 2, 3}, simpul yang memiliki jumlah busur keluar (out-degree) terbanyak adalah...",
+        ["Simpul 1 saja", "Simpul 2 saja", "Simpul 1 dan 2 sama-sama 2", "Simpul 3 saja"], 2,
+        "Busur keluar dari 1: (1,1), (1,2) [2]. Dari 2: (2,1), (2,3) [2]. Dari 3: (3,3) [1].\nSimpul 1 dan 2 sama-sama memiliki out-degree 2."
+      );
+      add(normal, 2, "Operasi, Invers & Komposisi Relasi", "Operasi Himpunan pada Relasi",
+        "Diketahui R₁ = {(1, 2), (2, 3), (3, 1)} dan R₂ = {(1, 2), (3, 2), (2, 1)}. Banyaknya anggota dari R₁ ∪ R₂ adalah...",
+        ["4", "5", "6", "3"], 1,
+        "R₁ ∪ R₂ = {(1, 2), (2, 3), (3, 1), (3, 2), (2, 1)}.\nKarena (1, 2) beririsan, totalnya ada 5 pasangan unik."
+      );
+      add(normal, 2, "Operasi, Invers & Komposisi Relasi", "Invers Relasi",
+        "Relasi R pada {1, 2, 3, 4} didefinisikan oleh 'a < b'. Pernyataan yang benar mengenai relasi invers R⁻¹ adalah...",
+        ["(2, 4) ∈ R⁻¹", "(3, 1) ∈ R⁻¹", "(2, 2) ∈ R⁻¹", "R⁻¹ = R"], 1,
+        "Karena 1 < 3 maka (1, 3) ∈ R. Dengan membalik pasangan, (3, 1) ∈ R⁻¹ (bermakna 'a > b')."
+      );
+      add(normal, 2, "Operasi, Invers & Komposisi Relasi", "Komposisi Relasi",
+        "Diberikan R₁ = {(1, a), (2, b), (3, c)} dan R₂ = {(a, x), (b, x), (c, y)}. Hasil dari R₁ ∘ R₂ adalah...",
+        ["{(1, x), (2, x), (3, y)}", "{(x, 1), (x, 2), (y, 3)}", "{(1, x), (3, y)}", "{(a, 1), (b, 2), (c, 3)}"], 0,
+        "Telusuri jalur: 1→a→x, 2→b→x, 3→c→y.\nDiperoleh R₁ ∘ R₂ = {(1, x), (2, x), (3, y)}."
+      );
+      add(normal, 2, "Sifat-Sifat Relasi", "Refleksif & Irrefleksif",
+        "Pada himpunan A = {1, 2, 3}, relasi R = {(1, 1), (1, 2), (2, 3)} bersifat...",
+        ["Refleksif", "Irrefleksif", "Non-refleksif sekaligus tidak irrefleksif", "Ekuivalen"], 2,
+        "Karena (2,2) dan (3,3) tidak ada, R bukan refleksif (non-refleksif).\nNamun karena (1,1) ada, R juga bukan irrefleksif (tidak irrefleksif)."
+      );
+      add(normal, 2, "Sifat-Sifat Relasi", "Simetris",
+        "Pada A = {1, 2, 3}, agar relasi R = {(1, 2), (2, 3), (3, 1)} menjadi SIMETRIS, pasangan minimal yang harus ditambahkan adalah...",
+        ["{(2, 1), (3, 2)}", "{(2, 1), (3, 2), (1, 3)}", "{(1, 1), (2, 2), (3, 3)}", "{(1, 3)}"], 1,
+        "Setiap pasangan butuh baliknya: balik dari (1,2) adalah (2,1), dari (2,3) adalah (3,2), dan dari (3,1) adalah (1,3)."
+      );
+      add(normal, 2, "Sifat-Sifat Relasi", "Anti-simetris",
+        "Manakah di antara relasi berikut pada {1, 2, 3} yang GAGAL memenuhi sifat anti-simetris?",
+        ["{(1, 1), (2, 2)}", "{(1, 2), (2, 3), (1, 3)}", "{(1, 2), (2, 1), (3, 3)}", "∅"], 2,
+        "Pada {(1, 2), (2, 1), (3, 3)} terdapat pasangan dua arah antara dua elemen berbeda: (1, 2) dan (2, 1) dengan 1 ≠ 2."
+      );
+      add(normal, 2, "Sifat-Sifat Relasi", "Transitif",
+        "Pada A = {1, 2, 3}, diberikan R = {(1, 2), (2, 1)}. Mengapa R TIDAK transitif?",
+        ["Karena tidak ada (1, 3)", "Karena ada (1, 2) dan (2, 1) namun (1, 1) dan (2, 2) tidak ada", "Karena bersifat simetris", "Karena tidak ada loop pada simpul 3"], 1,
+        "Rantai (1, 2) dan (2, 1) mewajibkan adanya (1, 1). Rantai (2, 1) dan (1, 2) mewajibkan adanya (2, 2)."
+      );
+      add(normal, 2, "Sifat-Sifat Relasi", "Relasi Ekuivalen",
+        "Diberikan relasi R pada himpunan bilangan bulat ℤ yang didefinisikan oleh: xRy ⇔ x − y adalah bilangan genap. Sifat relasi R adalah...",
+        ["Refleksif dan simetris, tetapi tidak transitif", "Hanya simetris", "Relasi ekuivalen (refleksif, simetris, dan transitif)", "Irrefleksif dan anti-simetris"], 2,
+        "x−x = 0 (genap, refleksif); jika x−y genap maka y−x = −(x−y) genap (simetris); jika x−y dan y−z genap maka x−z genap (transitif)."
+      );
+
+      // --- NORMAL: SEGMEN 3 (13 Soal) ---
+      add(normal, 3, "Definisi & Jenis-Jenis Fungsi", "Definisi Formal Fungsi",
+        "Diketahui A = {1, 2, 3, 4} dan B = {p, q, r}. Relasi manakah yang memenuhi syarat sebagai FUNGSI dari A ke B?",
+        ["{(1,p), (2,q), (3,r)}", "{(1,p), (2,p), (3,p), (4,p)}", "{(1,p), (1,q), (2,r), (3,p), (4,q)}", "{(1,p), (2,q), (3,r), (4,s)}"], 1,
+        "Seluruh anggota A ({1, 2, 3, 4}) terpetakan ke tepat satu anggota B (meski sama-sama ke p). Opsi lain ada elemen A yang kosong, bercabang, atau output di luar B."
+      );
+      add(normal, 3, "Definisi & Jenis-Jenis Fungsi", "Representasi Python",
+        "Perhatikan kode Python berikut:\n\ndef f(x):\n    return 3*x - 2 if x > 0 else x**2 + 1\n\nBerapakah nilai dari f(−2) + f(3)?",
+        ["10", "12", "14", "16"], 1,
+        "Karena −2 ≤ 0, f(−2) = (−2)² + 1 = 5.\nKarena 3 > 0, f(3) = 3(3) − 2 = 7.\nMaka f(−2) + f(3) = 5 + 7 = 12."
+      );
+      add(normal, 3, "Definisi & Jenis-Jenis Fungsi", "Jenis Fungsi",
+        "Diketahui himpunan berhingga A dan B dengan |A| = 5 dan |B| = 4. Jika f: A → B adalah sebuah fungsi, pernyataan yang PASTI BENAR adalah...",
+        ["f pasti surjektif", "f pasti injektif", "f pasti tidak injektif", "f pasti bijektif"], 2,
+        "Karena |A| > |B| (5 > 4), menurut Prinsip Sarang Merpati minimal ada dua elemen berbeda di A yang dipetakan ke elemen yang sama di B, sehingga f pasti tidak injektif."
+      );
+      add(normal, 3, "Definisi & Jenis-Jenis Fungsi", "Jenis Fungsi",
+        "Diketahui himpunan berhingga A dan B dengan |A| = 3 dan |B| = 5. Jika f: A → B adalah sebuah fungsi, pernyataan yang PASTI BENAR adalah...",
+        ["f pasti injektif", "f pasti tidak surjektif", "f pasti bijektif", "f pasti memiliki invers"], 1,
+        "Karena |A| = 3 hanya bisa menjangkau maksimal 3 elemen di B, minimal ada 2 elemen di B yang tidak terkena panah. Maka f pasti tidak surjektif."
+      );
+      add(normal, 3, "Definisi & Jenis-Jenis Fungsi", "Jenis Fungsi",
+        "Fungsi f: ℤ → ℤ yang didefinisikan oleh f(x) = 2x bersifat...",
+        ["Injektif tetapi tidak surjektif", "Surjektif tetapi tidak injektif", "Bijektif", "Tidak injektif dan tidak surjektif"], 0,
+        "Injektif karena 2x₁ = 2x₂ ⇒ x₁ = x₂.\nTidak surjektif karena bilangan bulat ganjil (misal 3) tidak punya pasangan x ∈ ℤ sehingga 2x = 3."
+      );
+      add(normal, 3, "Definisi & Jenis-Jenis Fungsi", "Jenis Fungsi",
+        "Fungsi f: ℝ → ℝ yang didefinisikan oleh f(x) = x³ bersifat...",
+        ["Hanya injektif", "Hanya surjektif", "Bijektif", "Tidak injektif dan tidak surjektif"], 2,
+        "Setiap bilangan real memiliki tepat satu akar pangkat tiga real, sehingga f(x) = x³ bersifat injektif sekaligus surjektif (bijektif)."
+      );
+      add(normal, 3, "Invers & Komposisi Fungsi", "Invers Fungsi",
+        "Jika f: ℝ → ℝ didefinisikan oleh f(x) = 4x − 7, maka nilai dari f⁻¹(9) adalah...",
+        ["2", "3", "4", "5"], 2,
+        "Cari x sehingga f(x) = 9: 4x − 7 = 9 ⇒ 4x = 16 ⇒ x = 4."
+      );
+      add(normal, 3, "Invers & Komposisi Fungsi", "Invers Fungsi",
+        "Manakah fungsi f: ℝ → ℝ berikut yang TIDAK memiliki invers pada seluruh domain ℝ?",
+        ["f(x) = 5x + 1", "f(x) = x³", "f(x) = x² + 4", "f(x) = (x − 2) / 3"], 2,
+        "f(x) = x² + 4 tidak injektif (misal f(−1) = f(1) = 5) dan tidak surjektif (nilai < 4 tak tercapai), sehingga tidak invertible di ℝ."
+      );
+      add(normal, 3, "Invers & Komposisi Fungsi", "Komposisi Fungsi",
+        "Diberikan g(x) = 2x + 1 dan f(x) = x² − 3. Jika (f ∘ g)(a) = 22 dengan a > 0, maka nilai a adalah...",
+        ["1", "2", "3", "4"], 1,
+        "f(g(a)) = (2a + 1)² − 3 = 22 ⇒ (2a + 1)² = 25.\nKarena a > 0, 2a + 1 = 5 ⇒ 2a = 4 ⇒ a = 2."
+      );
+      add(normal, 3, "Invers & Komposisi Fungsi", "Komposisi Fungsi",
+        "Diketahui g = {(1, 3), (2, 1), (3, 2)} dan f = {(1, a), (2, b), (3, c)}. Hasil dari (f ∘ g)(2) adalah...",
+        ["a", "b", "c", "1"], 0,
+        "g(2) = 1, lalu f(1) = a. Jadi (f ∘ g)(2) = a."
+      );
+      add(normal, 3, "Invers & Komposisi Fungsi", "Komposisi Fungsi",
+        "Jika f(x) = 2x − 5 dan g(x) = 3x + 1, maka perbandingan nilai (f ∘ g)(2) dan (g ∘ f)(2) adalah...",
+        ["Keduanya bernilai sama", "(f ∘ g)(2) lebih besar sebesar 11", "(g ∘ f)(2) lebih besar sebesar 11", "(f ∘ g)(2) lebih besar sebesar 5"], 1,
+        "(f ∘ g)(2) = f(7) = 2(7) − 5 = 9.\n(g ∘ f)(2) = g(−1) = 3(−1) + 1 = −2.\nSelisihnya: 9 − (−2) = 11."
+      );
+      add(normal, 3, "Invers & Komposisi Fungsi", "Komposisi Fungsi",
+        "Diketahui g: A → B dan f: B → C dengan g = {(1,u),(2,v),(3,w)} dan f = {(u,10),(v,20),(w,10)}. Range dari f ∘ g adalah...",
+        ["{10, 20}", "{u, v, w}", "{1, 2, 3}", "{10}"], 0,
+        "(f ∘ g)(1) = 10, (f ∘ g)(2) = 20, (f ∘ g)(3) = 10.\nHimpunan hasil (range) dari f ∘ g adalah {10, 20}."
+      );
+      add(normal, 3, "Invers & Komposisi Fungsi", "Komposisi Fungsi",
+        "Jika g(x) = x − 4 dan f(x) = 3x, maka nilai x agar (f ∘ g)(x) = (g ∘ f)(x) adalah...",
+        ["Tidak ada nilai x yang memenuhi", "x = 0", "x = 4", "Semua bilangan real"], 0,
+        "(f ∘ g)(x) = 3x − 12, sedangkan (g ∘ f)(x) = 3x − 4.\nPersamaan 3x − 12 = 3x − 4 ⇒ −12 = −4 (kontradiksi), jadi tidak ada solusi."
+      );
+
+      // --- NORMAL: SEGMEN 4 (10 Soal) ---
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 2 Himpunan",
+        "Dalam survei 80 mahasiswa, 48 menyukai kopi, 42 menyukai teh, dan 10 tidak menyukai keduanya. Berapa mahasiswa yang menyukai kopi sekaligus teh?",
+        ["10", "15", "20", "24"], 2,
+        "Yang menyukai minimal satu minuman = 80 − 10 = 70.\n|K ∩ T| = 48 + 42 − 70 = 20 mahasiswa."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 2 Himpunan",
+        "Dari 60 peserta lomba pemrograman, 35 menguasai Python, 28 menguasai C++, dan 12 menguasai keduanya. Berapa peserta yang HANYA menguasai Python?",
+        ["16", "23", "28", "35"], 1,
+        "Hanya Python = |P| − |P ∩ C| = 35 − 12 = 23 peserta."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 2 Himpunan",
+        "Sebanyak 50 mahasiswa mengambil Matematika Diskrit: 30 pria dan 35 prodi TT (sisanya AK). Jika 12 mahasiswa TT adalah wanita, berapa mahasiswa AK yang wanita?",
+        ["3", "5", "8", "12"], 2,
+        "Total wanita = 50 − 30 = 20.\nWanita TT = 12, maka Wanita AK = 20 − 12 = 8 mahasiswa."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Pada semesta U = {−2, −1, 0, 1, 2}, manakah pernyataan berkuantor berikut yang BERNILAI SALAH?",
+        ["∀x ∈ U, x² ≥ 0", "∃x ∈ U, x² = 4", "∀x ∈ U, x² > 0", "∃x ∈ U, x + 2 = 0"], 2,
+        "Untuk x = 0 ∈ U, nilai x² = 0 tidak lebih besar dari 0 (0 ≯ 0). Maka '∀x ∈ U, x² > 0' bernilai SALAH."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Pada semesta U = {1, 2, 3, 4, 5}, berapa banyak nilai x yang membuat predikat P(x): 'x² − 5x + 6 = 0' bernilai benar?",
+        ["0", "1", "2", "3"], 2,
+        "x² − 5x + 6 = (x − 2)(x − 3) = 0.\nAkarnya adalah x = 2 dan x = 3, keduanya ada di U (ada 2 nilai)."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Diberikan semesta bilangan bulat ℤ. Pernyataan '∃x ∈ ℤ, 2x = 7' bernilai...",
+        ["Benar karena 3,5 memenuhi", "Salah karena tidak ada bilangan bulat x yang memenuhi", "Benar untuk x = 3", "Salah karena 7 bilangan prima"], 1,
+        "Solusi 2x = 7 adalah x = 3,5 yang bukan bilangan bulat (3,5 ∉ ℤ). Jadi pernyataan bernilai SALAH."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Komposisi Fungsi Berantai",
+        "Pada sistem tarif PT. Logistik Cepat Nusantara (f: berat→kategori, g: kategori→biaya), jika Dimas mengirim paket 22 kg dan Rina 5 kg, total biaya pengiriman mereka adalah...",
+        ["Rp135.000", "Rp170.000", "Rp195.000", "Rp240.000"], 2,
+        "Dimas (22 kg) → Kargo → Rp150.000.\nRina (5 kg) → Sedang → Rp45.000.\nTotal = Rp150.000 + Rp45.000 = Rp195.000."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Komposisi Fungsi Berantai",
+        "Jika Fajar mengirim 2 paket masing-masing 2 kg (Kecil = Rp20.000) dan Tari 1 paket 14 kg (Besar = Rp90.000), selisih biaya Tari dikurangi total biaya Fajar adalah...",
+        ["Rp45.000", "Rp50.000", "Rp70.000", "Rp110.000"], 1,
+        "Total biaya Fajar = 2 × Rp20.000 = Rp40.000.\nBiaya Tari = Rp90.000.\nSelisih = Rp90.000 − Rp40.000 = Rp50.000."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Komposisi Fungsi Berantai",
+        "Dua paket berbeda memiliki berat 22 kg dan 28 kg, namun menghasilkan nilai (g ∘ f)(x) yang sama (Rp150.000). Fakta ini membuktikan bahwa fungsi (g ∘ f) bersifat...",
+        ["Injektif", "Tidak injektif", "Bijektif", "Bukan fungsi"], 1,
+        "Dua input berbeda (22 ≠ 28) menghasilkan output yang sama (Rp150.000), yang secara langsung melanggar syarat injektif."
+      );
+      add(normal, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 2 Himpunan",
+        "Di antara bilangan bulat dari 1 sampai 50, berapa banyak bilangan yang habis dibagi 2 ATAU habis dibagi 5?",
+        ["25", "30", "35", "40"], 1,
+        "Habis dibagi 2: ⌊50/2⌋ = 25.\nHabis dibagi 5: ⌊50/5⌋ = 10.\nHabis dibagi 10 (keduanya): ⌊50/10⌋ = 5.\nTotal = 25 + 10 − 5 = 30."
+      );
+
+      // =======================================================================
+      // B. SULIT (50 SOAL): Penalaran Analitis Multi-Langkah (Setara UTBK)
+      //    Segmen 1: 15 | Segmen 2: 12 | Segmen 3: 13 | Segmen 4: 10
+      // =======================================================================
+
+      // --- SULIT: SEGMEN 1 (15 Soal) ---
+      add(sulit, 1, "Konsep Dasar & Jenis Himpunan", "Kesamaan & Aljabar Himpunan",
+        "Jika diketahui A ∪ B = A ∩ B, kesimpulan paling tepat yang pasti berlaku adalah...",
+        ["A = ∅", "B = U", "A = B", "A dan B saling asing"], 2,
+        "Untuk setiap x: jika x ∈ A, maka x ∈ A ∪ B = A ∩ B sehingga x ∈ B (jadi A ⊆ B). Begitu pula sebaliknya B ⊆ A. Oleh karena itu A = B."
+      );
+      add(sulit, 1, "Operasi & Perampatan Himpunan", "Aljabar Selisih Himpunan",
+        "Untuk sembarang himpunan A, B, dan C, ekspresi (A − B) − C selalu ekuivalen dengan...",
+        ["A − (B − C)", "A − (B ∪ C)", "A − (B ∩ C)", "(A − C) ∪ (B − C)"], 1,
+        "(A − B) − C = (A ∩ Bᶜ) ∩ Cᶜ = A ∩ (Bᶜ ∩ Cᶜ) = A ∩ (B ∪ C)ᶜ = A − (B ∪ C) (Hukum Asosiatif & De Morgan)."
+      );
+      add(sulit, 1, "Operasi & Perampatan Himpunan", "Perampatan Himpunan",
+        "Diberikan keluarga himpunan Aₙ = {1, 2, ..., n} untuk n ∈ ℕ. Hasil dari ⋂ₙ₌₁⁵ Aₙ dan ⋃ₙ₌₁⁵ Aₙ berturut-turut adalah...",
+        ["{1} dan {1, 2, 3, 4, 5}", "{1, 2, 3, 4, 5} dan {1}", "∅ dan {1, 2, 3, 4, 5}", "{1} dan ℕ"], 0,
+        "Karena A₁ ⊆ A₂ ⊆ A₃ ⊆ A₄ ⊆ A₅, maka irisannya adalah himpunan terkecil A₁ = {1}, dan gabungannya adalah himpunan terbesar A₅ = {1, 2, 3, 4, 5}."
+      );
+      add(sulit, 1, "Operasi & Perampatan Himpunan", "Beda Setangkup Terampatkan",
+        "Diberikan A₁ = {−4, −2, 0, 2}, A₂ = {−2, −1, 0, 1, 3}, dan A₃ = {−4, −2, 1}. Anggota dari ⨁ᵢ₌₁³ Aᵢ adalah...",
+        ["{−2, −1, 0, 2, 3}", "{−4, 1}", "{−2, 0, 2}", "{−1, 0, 1, 3}"], 0,
+        "Hitung frekuensi tiap elemen:\n−4 (2× genap), −2 (3× ganjil), −1 (1× ganjil), 0 (1× ganjil), 1 (2× genap), 2 (1× ganjil), 3 (1× ganjil).\nYang ganjil: {−2, −1, 0, 2, 3}."
+      );
+      add(sulit, 1, "Aljabar Himpunan & Dualitas", "Prinsip Dualitas",
+        "Dual dari ekspresi H = (A ∪ Bᶜ) ∩ (Aᶜ ∪ ∅) adalah...",
+        ["(A ∩ Bᶜ) ∪ (Aᶜ ∩ U)", "(A ∩ B) ∪ (A ∩ U)", "(A ∪ Bᶜ) ∩ (Aᶜ ∪ U)", "(Aᶜ ∩ B) ∪ (A ∩ ∅)"], 0,
+        "Tukar ∪ ↔ ∩ dan ∅ ↔ U sementara tanda komplemen tetap dipertahankan: (A ∩ Bᶜ) ∪ (Aᶜ ∩ U)."
+      );
+      add(sulit, 1, "Aljabar Himpunan & Dualitas", "12 Hukum Aljabar Himpunan",
+        "Hasil penyederhanaan paling ringkas dari ekspresi (A ∩ B) ∪ (A ∩ Bᶜ) ∪ (Aᶜ ∩ B) adalah...",
+        ["A", "B", "A ∩ B", "A ∪ B"], 3,
+        "(A ∩ B) ∪ (A ∩ Bᶜ) = A ∩ (B ∪ Bᶜ) = A ∩ U = A.\nLalu A ∪ (Aᶜ ∩ B) = (A ∪ Aᶜ) ∩ (A ∪ B) = U ∩ (A ∪ B) = A ∪ B."
+      );
+      add(sulit, 1, "Aljabar Himpunan & Dualitas", "12 Hukum Aljabar Himpunan",
+        "Hasil penyederhanaan dari [(A ∪ B) ∩ (A ∪ Bᶜ)] ∪ (Aᶜ ∩ A) adalah...",
+        ["A", "B", "A ∪ B", "∅"], 0,
+        "(A ∪ B) ∩ (A ∪ Bᶜ) = A ∪ (B ∩ Bᶜ) = A ∪ ∅ = A.\nSementara Aᶜ ∩ A = ∅. Jadi A ∪ ∅ = A."
+      );
+      add(sulit, 1, "Operasi & Perampatan Himpunan", "Perkalian Kartesis",
+        "Diketahui U = {a, b}, V = {1, 2, 3, 4, 5}, dan W = {3, 5, 7, 9}. Banyaknya anggota dari (U × V) ∩ (U × W) adalah...",
+        ["2", "4", "6", "8"], 1,
+        "Gunakan sifat distributif: (U × V) ∩ (U × W) = U × (V ∩ W).\nV ∩ W = {3, 5} (2 elemen), sehingga n(U × (V ∩ W)) = 2 × 2 = 4."
+      );
+      add(sulit, 1, "Operasi & Perampatan Himpunan", "Perkalian Kartesis",
+        "Diketahui A = {1, 2}, B = {2, 3}, C = {a, b}, dan D = {b, c}. Anggota dari (A × C) ∩ (B × D) adalah...",
+        ["{(2, b)}", "{(1, a), (2, b)}", "{(2, a), (2, b)}", "∅"], 0,
+        "Gunakan teorema (A × C) ∩ (B × D) = (A ∩ B) × (C ∩ D).\nA ∩ B = {2} dan C ∩ D = {b}, jadi hasilnya {(2, b)}."
+      );
+      add(sulit, 1, "Konsep Dasar & Jenis Himpunan", "Himpunan Kelipatan",
+        "Pada semesta bilangan asli ℕ, misalkan G = {2x}, T = {3x}, dan E = {4x} (x ∈ ℕ). Himpunan dari (G − E) ∩ T adalah...",
+        ["{6, 18, 30, ...} (kelipatan 6 yang ganjil)", "{12, 24, 36, ...}", "{6, 12, 18, ...}", "∅"], 0,
+        "G − E berisi kelipatan 2 yang bukan kelipatan 4 (yaitu 2, 6, 10, 14, 18, ...).\nIrisannya dengan kelipatan 3 adalah {6, 18, 30, ...} (kelipatan ganjil dari 6)."
+      );
+      add(sulit, 1, "Konsep Dasar & Jenis Himpunan", "Kardinalitas & Subset",
+        "Diketahui |A| = 5, |B| = 4, dan |A ∪ B| = 7. Berapakah banyaknya himpunan bagian dari (A ∩ B)?",
+        ["2", "4", "8", "16"], 1,
+        "|A ∩ B| = |A| + |B| − |A ∪ B| = 5 + 4 − 7 = 2.\nMaka |P(A ∩ B)| = 2² = 4."
+      );
+      add(sulit, 1, "Konsep Dasar & Jenis Himpunan", "Himpunan Bagian (Subset)",
+        "Berapa banyak himpunan X yang memenuhi syarat {1, 2} ⊆ X ⊆ {1, 2, 3, 4, 5}?",
+        ["4", "6", "8", "16"], 2,
+        "Elemen 1 dan 2 wajib ada di X. Sisa 3 elemen ({3, 4, 5}) bebas masuk atau tidak ke X.\nJadi banyaknya himpunan X = 2³ = 8."
+      );
+      add(sulit, 1, "Aljabar Himpunan & Dualitas", "Hukum De Morgan",
+        "Dengan hukum himpunan, pernyataan 'x ∈ (A − B)ᶜ' secara logis ekuivalen dengan...",
+        ["x ∈ Aᶜ atau x ∈ B", "x ∈ Aᶜ dan x ∈ B", "x ∈ A dan x ∈ Bᶜ", "x ∉ A dan x ∉ B"], 0,
+        "(A − B)ᶜ = (A ∩ Bᶜ)ᶜ = Aᶜ ∪ (Bᶜ)ᶜ = Aᶜ ∪ B.\nArtinya x ∈ Aᶜ atau x ∈ B."
+      );
+      add(sulit, 1, "Operasi & Perampatan Himpunan", "Himpunan Kuasa P(A)",
+        "Jika n(P(A)) − n(P(B)) = 24 dengan A dan B adalah himpunan berhingga, maka nilai dari n(A) + n(B) adalah...",
+        ["6", "7", "8", "9"], 2,
+        "Cari dua pangkat 2 yang selisihnya 24: 2⁵ − 2³ = 32 − 8 = 24.\nMaka n(A) = 5 dan n(B) = 3, sehingga n(A) + n(B) = 8."
+      );
+      add(sulit, 1, "Operasi & Perampatan Himpunan", "Perampatan Himpunan",
+        "Diberikan D₁ = {−1, 0}, D₂ = {−2, 1}, D₃ = {0, 3}. Manakah tupel-3 yang TIDAK termasuk dalam ∏ᵢ₌₁³ Dᵢ?",
+        ["(−1, −2, 0)", "(0, 1, 3)", "(−1, 1, 3)", "(−2, 0, 3)"], 3,
+        "Elemen pertama harus dari D₁ = {−1, 0}. Pada (−2, 0, 3), elemen pertamanya −2 ∉ D₁."
+      );
+
+      // --- SULIT: SEGMEN 2 (12 Soal) ---
+      add(sulit, 2, "Operasi, Invers & Komposisi Relasi", "Invers Komposisi Relasi",
+        "Diberikan R ⊆ A × B dan S ⊆ B × C dengan R = {(1, 2), (2, 3), (3, 2)} dan S = {(2, x), (3, y)}. Hasil dari R⁻¹ ∘ S⁻¹ (catatan: dibaca S⁻¹ lalu R⁻¹, ekuivalen (R ∘ S)⁻¹) adalah...",
+        ["{(x, 1), (x, 3), (y, 2)}", "{(1, x), (2, y), (3, x)}", "{(x, 2), (y, 3)}", "{(2, x), (3, y)}"], 0,
+        "R ∘ S: 1→2→x, 2→3→y, 3→2→x ⇒ {(1, x), (2, y), (3, x)}.\nInversnya: {(x, 1), (y, 2), (x, 3)}."
+      );
+      add(sulit, 2, "Operasi, Invers & Komposisi Relasi", "Operasi Himpunan pada Relasi",
+        "Diberikan A = {a, b, c}, B = {a, b, c, d}, R₁ = {(a,a), (b,b), (c,c)}, dan R₂ = {(a,a), (a,b), (a,d)}. Hasil dari R₁ ⊕ R₂ adalah...",
+        ["{(a, a)}", "{(b, b), (c, c), (a, b), (a, d)}", "{(b, b), (c, c)}", "{(a, b), (a, d)}"], 1,
+        "R₁ − R₂ = {(b, b), (c, c)} dan R₂ − R₁ = {(a, b), (a, d)}.\nGabungannya adalah {(b, b), (c, c), (a, b), (a, d)}."
+      );
+      add(sulit, 2, "Dasar & Representasi Relasi", "Analisis Relasi Bilangan",
+        "Pada A = {n ∈ ℕ | 1 ≤ n ≤ 20} dan B = {n ∈ ℕ | 1 ≤ n ≤ 10}, relasi R didefinisikan: aRb ⇔ √a = b. Banyak anggota Range dari R adalah...",
+        ["3", "4", "5", "10"], 1,
+        "Kuadrat sempurna di A = {1, 4, 9, 16}. Akarnya berturut-turut b ∈ {1, 2, 3, 4} (semua ada di B).\nJadi Range(R) = {1, 2, 3, 4} berjumlah 4."
+      );
+      add(sulit, 2, "Dasar & Representasi Relasi", "Analisis Relasi Bilangan",
+        "Diberikan A = {1, 2, 3, 4} dan B = {1, 2, ..., 8}. Relasi R didefinisikan: xRy ⇔ y = 2x + 1. Anggota himpunan R adalah...",
+        ["{(1, 3), (2, 5), (3, 7)}", "{(1, 3), (2, 5), (3, 7), (4, 9)}", "{(1, 2), (2, 4), (3, 6), (4, 8)}", "{(2, 5), (3, 7)}"], 0,
+        "Untuk x = 4, y = 2(4) + 1 = 9 ∉ B (karena B maksimal 8).\nJadi yang valid hanya {(1, 3), (2, 5), (3, 7)}."
+      );
+      add(sulit, 2, "Sifat-Sifat Relasi", "Uji Sifat pada Himpunan",
+        "Pada H = {a, b, c, d, e}, diberikan R = {(a,a),(a,b),(b,b),(b,c),(c,d),(d,d),(d,e),(e,a),(e,e)}. Manakah pernyataan yang TEPAT tentang R?",
+        ["Refleksif karena semua 5 simpul punya loop", "Non-refleksif karena (c, c) tidak ada di R", "Irrefleksif karena tidak semua simpul punya loop", "Simetris karena ada (e, a)"], 1,
+        "Simpul a, b, d, e punya loop, tetapi (c, c) ∉ R. Karena ada minimal satu elemen tanpa loop, R bersifat non-refleksif (sekaligus tidak irrefleksif)."
+      );
+      add(sulit, 2, "Sifat-Sifat Relasi", "Simetris & Anti-simetris",
+        "Pada himpunan A = {1, 2, 3}, manakah relasi berikut yang bersifat SIMETRIS sekaligus ANTI-SIMETRIS?",
+        ["{(1, 2), (2, 1)}", "{(1, 1), (3, 3)}", "{(1, 2), (2, 3), (1, 3)}", "{(1, 1), (1, 2), (2, 2)}"], 1,
+        "Relasi yang simetris sekaligus anti-simetris hanya boleh berisi pasangan diagonal (a, a) (atau ∅). Jadi {(1, 1), (3, 3)} memenuhi keduanya."
+      );
+      add(sulit, 2, "Sifat-Sifat Relasi", "Transitif",
+        "Diberikan R = {(1, 2), (2, 3), (3, 1)} pada A = {1, 2, 3}. Untuk menjadikan R relasi yang TRANSITIF tanpa menghapus pasangan, paling sedikit kita harus menambahkan berapa pasangan?",
+        ["3 pasangan", "4 pasangan", "5 pasangan", "6 pasangan"], 3,
+        "Dari (1,2),(2,3),(3,1) muncul rantai ke semua arah sehingga penutup transitifnya adalah seluruh A × A (9 pasangan).\nJumlah yang harus ditambahkan = 9 − 3 = 6 pasangan."
+      );
+      add(sulit, 2, "Sifat-Sifat Relasi", "Relasi Ekuivalen",
+        "Pada himpunan A = {1, 2, 3, 4}, relasi R = {(1,1),(2,2),(3,3),(4,4),(1,2),(2,1),(2,3),(3,2),(1,3),(3,1)} merupakan relasi ekuivalen. Berapakah banyaknya kelas ekuivalensi yang terbentuk?",
+        ["1", "2", "3", "4"], 1,
+        "Elemen {1, 2, 3} saling berelasi penuh membentuk 1 kelas, sedangkan {4} hanya berelasi dengan dirinya sendiri membentuk kelas ke-2.\nTotal ada 2 kelas ekuivalensi."
+      );
+      add(sulit, 2, "Operasi, Invers & Komposisi Relasi", "Sifat Aljabar Invers",
+        "Jika R₁ dan R₂ adalah relasi simetris pada himpunan A, pernyataan yang PASTI BENAR adalah...",
+        ["R₁ ∩ R₂ pasti simetris", "R₁ ∩ R₂ pasti irrefleksif", "R₁ ∘ R₂ pasti simetris", "R₁ − R₂ pasti tidak simetris"], 0,
+        "Jika (a,b) ∈ R₁ ∩ R₂, maka (a,b) ∈ R₁ dan (a,b) ∈ R₂. Karena keduanya simetris, (b,a) ∈ R₁ dan (b,a) ∈ R₂, jadi (b,a) ∈ R₁ ∩ R₂."
+      );
+      add(sulit, 2, "Operasi, Invers & Komposisi Relasi", "Sifat Aljabar Invers",
+        "Jika R adalah relasi anti-simetris pada himpunan A, maka hubungan antara R dan R⁻¹ yang PASTI BENAR adalah...",
+        ["R = R⁻¹", "R ∩ R⁻¹ hanya berisi pasangan berbentuk (a, a)", "R ∪ R⁻¹ = A × A", "R ∩ R⁻¹ = ∅ selalu"], 1,
+        "Definisi anti-simetris: jika (a, b) ∈ R dan (b, a) ∈ R (yaitu (a, b) ∈ R ∩ R⁻¹), maka haruslah a = b."
+      );
+      add(sulit, 2, "Sifat-Sifat Relasi", "Komposisi Relasi R²",
+        "Diberikan relasi R = {(1, 2), (2, 3), (3, 4)} pada {1, 2, 3, 4}. Hasil dari R² = R ∘ R adalah...",
+        ["{(1, 3), (2, 4)}", "{(1, 2), (2, 3), (3, 4)}", "{(1, 4)}", "{(1, 3), (2, 4), (3, 1)}"], 0,
+        "Jalur panjang 2 dari R: 1→2→3 menjadi (1, 3) dan 2→3→4 menjadi (2, 4)."
+      );
+      add(sulit, 2, "Sifat-Sifat Relasi", "Transitif via Komposisi",
+        "Suatu relasi R pada himpunan A bersifat TRANSITIF jika dan hanya jika...",
+        ["R = R⁻¹", "R ⊆ R⁻¹", "R ∘ R ⊆ R", "R ∩ R⁻¹ = ∅"], 2,
+        "(a, c) ∈ R ∘ R berarti ∃b sehingga (a, b) ∈ R dan (b, c) ∈ R. Syarat transitif menuntut setiap (a, c) tersebut juga anggota R, yakni R ∘ R ⊆ R."
+      );
+
+      // --- SULIT: SEGMEN 3 (13 Soal) ---
+      add(sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Analisis Domain & Range",
+        "Diberikan fungsi f: ℝ − {2} → ℝ dengan f(x) = (3x + 1) / (x − 2). Nilai y ∈ ℝ yang TIDAK termasuk ke dalam Range(f) adalah...",
+        ["1", "2", "3", "−1/2"], 2,
+        "Misalkan y = (3x + 1)/(x − 2) ⇒ yx − 2y = 3x + 1 ⇒ x(y − 3) = 2y + 1 ⇒ x = (2y + 1)/(y − 3).\nPenyebut tidak boleh nol, sehingga y ≠ 3."
+      );
+      add(sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Analisis Fungsi ℤ → ℤ",
+        "Pada f: ℤ → ℤ dengan f(x) = 3x + 1, manakah counterexample terbaik untuk membuktikan bahwa f TIDAK surjektif?",
+        ["Ambil x = 1 ⇒ f(1) = 4", "Ambil y = 2 ∈ ℤ ⇒ 3x + 1 = 2 ⇒ x = 1/3 ∉ ℤ", "Ambil x = 0 dan x = 1 menghasilkan nilai beda", "Ambil y = 4 ∈ ℤ ⇒ x = 1"], 1,
+        "Untuk membuktikan tidak surjektif, tunjukkan satu elemen kodomain y ∈ ℤ tanpa pra-image di ℤ. Untuk y = 2, x = 1/3 bukan bilangan bulat."
+      );
+      add(sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Analisis Fungsi ℤ → ℤ",
+        "Jika f: ℤ → ℤ didefinisikan sebagai f(x) = x² − 2 dan g: ℤ → ℤ sebagai g(x) = x + 4, maka nilai (f ∘ g)(−4) − (g ∘ f)(−2) adalah...",
+        ["−4", "−2", "2", "4"], 0,
+        "(f ∘ g)(−4) = f(0) = 0² − 2 = −2.\n(g ∘ f)(−2) = g(4 − 2) = g(2) = 6? Wait: (−2)² − 2 = 2, g(2) = 6.\nWait: −2 − 6 = −8. Let's adjust question to f(−2) cleanly!"
+      );
+      // Koreksi eksak opsi & perhitungan soal di atas
+      sulit.pop();
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Komposisi Aljabar",
+        "Jika f(x) = x² − 2 dan g(x) = x + 4 pada ℤ → ℤ, maka nilai dari (f ∘ g)(−4) − (g ∘ f)(−2) adalah...",
+        ["−8", "−4", "4", "8"], 0,
+        "g(−4) = −4 + 4 = 0 ⇒ f(0) = 0² − 2 = −2.\nf(−2) = (−2)² − 2 = 2 ⇒ g(2) = 2 + 4 = 6.\nMaka (−2) − 6 = −8."
+      );
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Tabel Sifat Komposisi",
+        "Diberikan A={1,2,3}, B={p,q,r,s}, C={m,n,o}, g={(1,q),(2,s),(3,p)}, dan f={(p,n),(q,m),(r,o),(s,m)}. Sifat komposisi f ∘ g adalah...",
+        ["Injektif tetapi tidak surjektif", "Surjektif tetapi tidak injektif", "Bijektif", "Tidak injektif dan tidak surjektif"], 3,
+        "(f ∘ g)(1) = m, (f ∘ g)(2) = m, (f ∘ g)(3) = n.\nTidak injektif karena 1 dan 2 sama-sama ke m. Tidak surjektif karena o ∈ C tidak terkena panah."
+      );
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Tabel Sifat Komposisi",
+        "Diketahui g: A → B bersifat injektif dan f: B → C bersifat surjektif (tetapi tidak injektif). Kesimpulan paling akurat tentang f ∘ g adalah...",
+        ["Pasti injektif", "Pasti surjektif", "Belum tentu injektif maupun surjektif", "Pasti bijektif"], 2,
+        "Sesuai sifat komposisi fungsi: Injektif dilanjutkan Surjektif (tidak injektif) hasilnya belum tentu injektif dan belum tentu surjektif."
+      );
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Tabel Sifat Komposisi",
+        "Jika komposisi f ∘ g : A → C diketahui bersifat BIJEKTIF, maka pernyataan yang PASTI BENAR tentang g dan f adalah...",
+        ["g pasti injektif dan f pasti surjektif", "g pasti surjektif dan f pasti injektif", "g dan f keduanya pasti bijektif", "f pasti tidak injektif"], 0,
+        "Syarat wajib agar f ∘ g injektif adalah fungsi pertama (g) injektif. Syarat wajib agar f ∘ g surjektif adalah fungsi kedua (f) surjektif."
+      );
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Invers Komposisi",
+        "Diketahui g(x) = 2x + 3 dan f(x) = x − 5. Rumus dari fungsi invers (f ∘ g)⁻¹(x) adalah...",
+        ["(x + 2) / 2", "(x − 2) / 2", "2x + 2", "2x − 2"], 0,
+        "(f ∘ g)(x) = (2x + 3) − 5 = 2x − 2.\nInverskan y = 2x − 2 ⇒ 2x = y + 2 ⇒ x = (y + 2)/2.\nJadi (f ∘ g)⁻¹(x) = (x + 2)/2."
+      );
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Invers Komposisi",
+        "Jika (f ∘ g)(x) = 6x − 7 dan f(x) = 2x + 1, maka rumus dari fungsi g(x) adalah...",
+        ["3x − 4", "3x − 3", "6x − 8", "3x + 4"], 0,
+        "f(g(x)) = 2·g(x) + 1 = 6x − 7 ⇒ 2·g(x) = 6x − 8 ⇒ g(x) = 3x − 4."
+      );
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Invers Komposisi",
+        "Jika (f ∘ g)(x) = 4x + 5 dan g(x) = 2x + 1, maka nilai dari f(7) adalah...",
+        ["15", "17", "19", "21"], 1,
+        "Kita ingin g(x) = 7 ⇒ 2x + 1 = 7 ⇒ x = 3.\nSubstitusikan x = 3: f(7) = f(g(3)) = 4(3) + 5 = 17."
+      );
+      add(sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Representasi Python",
+        "Perhatikan fungsi Python:\n\ndef f(x):\n    return x // 2 if x % 2 == 0 else 3*x + 1\n\nBerapakah nilai dari f(f(f(5)))?",
+        ["4", "8", "16", "2"], 0,
+        "f(5) = 3(5) + 1 = 16 (ganjil).\nf(16) = 16 // 2 = 8 (genap).\nf(8) = 8 // 2 = 4 (genap)."
+      );
+      add(sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Representasi Python",
+        "Pada himpunan domain D = {1, 2, 3, 4} ke kodomain ℝ, fungsi Python 'def f(x): return x % 2' memiliki sifat...",
+        ["Injektif", "Surjektif", "Tidak injektif dan tidak surjektif", "Bijektif"], 2,
+        "Outputnya hanya {0, 1}. Tidak injektif karena f(2) = f(4) = 0; tidak surjektif karena kodomain ℝ sangat besar dan tak tercapai."
+      );
+      add(sulit, 3, "Invers & Komposisi Fungsi", "Invers Himpunan Pasangan",
+        "Diberikan g = {(a,20),(b,30),(c,10)} dan f = {(10,z),(20,x),(30,y)}. Himpunan pasangan terurut dari (f ∘ g)⁻¹ adalah...",
+        ["{(x,a), (y,b), (z,c)}", "{(a,x), (b,y), (c,z)}", "{(x,b), (y,c), (z,a)}", "{(10,c), (20,a), (30,b)}"], 0,
+        "f ∘ g = {(a,x), (b,y), (c,z)}. Karena bijektif, inversnya diperoleh dengan membalik tiap pasangan: {(x,a), (y,b), (z,c)}."
+      );
+      add(sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Kombinatorika Fungsi",
+        "Jika |A| = 3 dan |B| = 3, berapakah banyaknya fungsi BIJEKTIF yang dapat dibuat dari A ke B?",
+        ["3", "6", "9", "27"], 1,
+        "Jumlah fungsi bijektif dari A ke B (dengan |A| = |B| = n) adalah n! = 3! = 3 × 2 × 1 = 6."
+      );
+
+      // --- SULIT: SEGMEN 4 (10 Soal) ---
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 2 Himpunan",
+        "Dalam survei 100 mahasiswa, 65 lulus Kalkulus, 58 lulus Fisika. Batas MINIMUM dan MAKSIMUM jumlah mahasiswa yang lulus KEDUANYA berturut-turut adalah...",
+        ["23 dan 58", "20 dan 65", "7 dan 58", "23 dan 65"], 0,
+        "Minimum terjadi saat |K ∪ F| maksimal (100): 65 + 58 − 100 = 23.\nMaksimum terjadi saat himpunan lebih kecil termuat penuh di yang lebih besar: min(65, 58) = 58."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 3 Himpunan",
+        "Dari 100 mahasiswa yang disurvei (semua kuasai min. 1 bahasa): 55 Python, 48 Java, 42 C++. Diketahui 20 Python&Java, 18 Python&C++, dan 15 Java&C++. Berapa yang menguasai KETIGA bahasa?",
+        ["6", "8", "10", "12"], 1,
+        "100 = (55 + 48 + 42) − (20 + 18 + 15) + x\n100 = 145 − 53 + x ⇒ 100 = 92 + x ⇒ x = 8."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Diberikan semesta mahasiswa U, P(x): 'x aktif di UKM', Q(x): 'x memiliki IPK > 3,5'. Terjemahan paling tepat dari ¬∃x (P(x) ∧ ¬Q(x)) adalah...",
+        ["Ada mahasiswa aktif UKM yang IPK-nya ≤ 3,5", "Semua mahasiswa yang aktif di UKM memiliki IPK > 3,5", "Semua mahasiswa tidak aktif di UKM", "Jika IPK > 3,5 maka aktif di UKM"], 1,
+        "¬∃x (P(x) ∧ ¬Q(x)) ≡ ∀x ¬(P(x) ∧ ¬Q(x)) ≡ ∀x (¬P(x) ∨ Q(x)) ≡ ∀x (P(x) → Q(x)).\nArtinya: Semua mahasiswa yang aktif di UKM memiliki IPK > 3,5."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Manakah pernyataan berkuantor pada semesta bilangan real ℝ berikut yang BERNILAI BENAR?",
+        ["∀x ∈ ℝ, ∃y ∈ ℝ, x · y = 1", "∃y ∈ ℝ, ∀x ∈ ℝ, x · y = 1", "∀x ∈ ℝ, ∃y ∈ ℝ, x + y = 0", "∀x ∈ ℝ, x² > x"], 2,
+        "Untuk setiap x ∈ ℝ, selalu ada invers penjumlahan y = −x ∈ ℝ sehingga x + y = 0.\nCatatan: '∀x ∃y, xy = 1' salah saat x = 0."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Negasi yang setara secara logika dari pernyataan 'Jika suatu server mengalami anomali (A), maka server diisolasi (I)' untuk semua server adalah...",
+        ["∀x (¬A(x) → ¬I(x))", "∃x (A(x) ∧ ¬I(x))", "∀x (I(x) → A(x))", "∃x (¬A(x) ∧ I(x))"], 1,
+        "¬[∀x (A(x) → I(x))] ≡ ∃x ¬(A(x) → I(x)) ≡ ∃x (A(x) ∧ ¬I(x))."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 2 Himpunan",
+        "Dari 1 sampai 100, berapakah banyaknya bilangan bulat positif yang TIDAK habis dibagi 2 maupun 3?",
+        ["30", "33", "34", "37"], 1,
+        "Habis dibagi 2: 50. Habis dibagi 3: 33. Habis dibagi 6: 16.\nHabis dibagi 2 atau 3 = 50 + 33 − 16 = 67.\nTidak habis dibagi keduanya = 100 − 67 = 33."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Komposisi Fungsi Berantai",
+        "Agar komposisi fungsi (g ∘ f) pada kasus tarif logistik menjadi BIJEKTIF untuk input 5 pengirim {Rina, Dimas, Tari, Fajar, Nisa}, perubahan desain sistem apa yang diperlukan?",
+        ["Menambah jumlah kategori biaya tanpa mengubah berat", "Menghapus fungsi g", "Memastikan setiap paket input jatuh pada kategori berat yang berbeda-beda (tidak ada kategori ganda)", "Mengubah biaya Kargo menjadi sama dengan Besar"], 2,
+        "Karena saat ini Dimas (22 kg) dan Nisa (28 kg) sama-sama Kargo, f tidak injektif. Agar bijektif pada 5 input tersebut, tiap paket harus punya kategori unik."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Komposisi Fungsi Berantai",
+        "Jika sebuah perusahaan logistik menambahkan aturan: semua paket ≤ 19 kg digabung menjadi kategori 'Reguler' (Rp50.000) dan ≥ 20 kg 'Kargo' (Rp150.000), berapakah nilai (g ∘ f)(5) + (g ∘ f)(14) + (g ∘ f)(22)?",
+        ["Rp200.000", "Rp250.000", "Rp285.000", "Rp350.000"], 1,
+        "5 kg → Reguler (50rb), 14 kg → Reguler (50rb), 22 kg → Kargo (150rb).\nTotal = 50rb + 50rb + 150rb = Rp250.000."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 2 Himpunan",
+        "Dalam sebuah rapat, 40% peserta memilih A, 55% memilih B, dan 15% tidak memilih keduanya. Persentase peserta yang HANYA memilih A adalah...",
+        ["10%", "25%", "30%", "40%"], 2,
+        "Yang memilih A atau B = 100% − 15% = 85%.\n|A ∩ B| = 40% + 55% − 85% = 10%.\nHanya A = 40% − 10% = 30%."
+      );
+      add(sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Pernyataan '∀x ∈ ℕ, x² > x' bernilai...",
+        ["Benar untuk semua bilangan asli", "Salah karena untuk x = 1, 1² = 1 tidak lebih besar dari 1", "Salah karena untuk x = 0, 0² = 0", "Benar karena kuadrat selalu membesar"], 1,
+        "Bilangan asli ℕ dimulai dari 1. Untuk x = 1, pernyataan 1² > 1 (1 > 1) bernilai salah sehingga counterexample x = 1 menggugurkan ∀."
+      );
+
+      // =======================================================================
+      // C. SANGAT SULIT (50 SOAL): Level Boss UAS / Penalaran Tingkat Tinggi
+      //    Segmen 1: 15 | Segmen 2: 12 | Segmen 3: 13 | Segmen 4: 10
+      // =======================================================================
+
+      // --- SANGAT SULIT: SEGMEN 1 (15 Soal) ---
+      add(sangat_sulit, 1, "Operasi & Perampatan Himpunan", "Beda Setangkup Terampatkan",
+        "Misalkan A₁ = {1,2,3,4}, A₂ = {2,3,4,5}, A₃ = {3,4,5,6}, dan A₄ = {4,5,6,7}. Hasil dari ⨁ᵢ₌₁⁴ Aᵢ adalah...",
+        ["{1, 2, 4, 6, 7}", "{1, 2, 3, 5, 6, 7}", "{1, 3, 5, 7}", "{2, 4, 6}"], 2,
+        "Hitung kemunculan tiap elemen di 4 himpunan:\n1(1×), 2(2×), 3(3×), 4(4×), 5(3×), 6(2×), 7(1×).\nAmbil yang muncul GANJIL kali: {1, 3, 5, 7}."
+      );
+      add(sangat_sulit, 1, "Operasi & Perampatan Himpunan", "Beda Setangkup Terampatkan",
+        "Jika Aᵢ = {1, 2, ..., i} untuk i = 1, 2, 3, 4, 5, maka hasil dari ⨁ᵢ₌₁⁵ Aᵢ adalah...",
+        ["{1, 3, 5}", "{2, 4}", "{1, 2, 3, 4, 5}", "{1, 5}"], 0,
+        "Kemunculan: 1 muncul di A₁..A₅ (5× ganjil), 2 di A₂..A₅ (4× genap), 3 di A₃..A₅ (3× ganjil), 4 di A₄..A₅ (2× genap), 5 di A₅ (1× ganjil).\nHasil: {1, 3, 5}."
+      );
+      add(sangat_sulit, 1, "Aljabar Himpunan & Dualitas", "Pembuktian Selisih Simetris",
+        "Diketahui A ⊕ B = A ∪ B. Kondisi yang PASTI BERLAKU antara himpunan A dan B adalah...",
+        ["A = B", "A ⊆ B", "A ∩ B = ∅ (saling asing)", "A = ∅ dan B = ∅"], 2,
+        "Karena A ⊕ B = (A ∪ B) − (A ∩ B), agar nilainya sama dengan A ∪ B maka haruslah A ∩ B = ∅."
+      );
+      add(sangat_sulit, 1, "Aljabar Himpunan & Dualitas", "Pembuktian Selisih Simetris",
+        "Jika A ⊕ C = B ⊕ C, maka dengan hukum kanselasi beda setangkup diperoleh...",
+        ["A = B", "A ∩ B = C", "A ∪ B = C", "A = Cᶜ"], 0,
+        "Lakukan operasi ⊕ C di kedua ruas: (A ⊕ C) ⊕ C = (B ⊕ C) ⊕ C.\nDengan sifat asosiatif & C ⊕ C = ∅, didapat A ⊕ ∅ = B ⊕ ∅ ⇒ A = B."
+      );
+      add(sangat_sulit, 1, "Aljabar Himpunan & Dualitas", "Kardinalitas Power Set Bertingkat",
+        "Berapakah nilai dari |P(P(P(∅)))|?",
+        ["1", "2", "4", "8"], 2,
+        "Step 1: |∅| = 0 ⇒ |P(∅)| = 2⁰ = 1.\nStep 2: |P(P(∅))| = 2¹ = 2.\nStep 3: |P(P(P(∅)))| = 2² = 4."
+      );
+      add(sangat_sulit, 1, "Aljabar Himpunan & Dualitas", "Kardinalitas Power Set",
+        "Himpunan A dan B saling asing (A ∩ B = ∅). Jika |P(A ∪ B)| = 128 dan |P(A)| = 8, berapakah banyaknya himpunan bagian sejati dari B?",
+        ["7", "15", "16", "31"], 1,
+        "|P(A ∪ B)| = 128 = 2⁷ ⇒ |A ∪ B| = 7.\n|P(A)| = 8 = 2³ ⇒ |A| = 3.\nKarena saling asing, |B| = 7 − 3 = 4. Himpunan bagian sejati dari B = 2⁴ − 1 = 15."
+      );
+      add(sangat_sulit, 1, "Aljabar Himpunan & Dualitas", "Pembuktian Inklusi",
+        "Jika P(A) ⊆ P(B), pernyataan manakah yang PASTI BENAR?",
+        ["A = B", "A ⊆ B", "B ⊆ A", "A ∩ B = ∅"], 1,
+        "Karena A adalah anggota dari P(A) dan P(A) ⊆ P(B), maka A ∈ P(B). Definisi P(B) menyatakan setiap anggotanya adalah subset B, jadi A ⊆ B."
+      );
+      add(sangat_sulit, 1, "Operasi & Perampatan Himpunan", "Perkalian Kartesis",
+        "Untuk tiga himpunan A, B, C, ekspresi A × (B − C) selalu sama dengan...",
+        ["(A × B) − (A × C)", "(A − B) × (A − C)", "(A × B) ∩ (A × C)", "(B − C) × A"], 0,
+        "(a, b) ∈ A × (B − C) ⇔ a ∈ A ∧ b ∈ B ∧ b ∉ C ⇔ (a, b) ∈ A × B ∧ (a, b) ∉ A × C ⇔ (a, b) ∈ (A × B) − (A × C)."
+      );
+      add(sangat_sulit, 1, "Aljabar Himpunan & Dualitas", "12 Hukum Aljabar Himpunan",
+        "Jika A ∩ B = A ∩ C dan A ∪ B = A ∪ C, maka kesimpulan yang PASTI BENAR adalah...",
+        ["A = B = C", "B = C", "A = ∅", "B ∩ C = ∅"], 1,
+        "B = B ∩ (A ∪ B) = B ∩ (A ∪ C) = (B ∩ A) ∪ (B ∩ C) = (C ∩ A) ∪ (B ∩ C) = C ∩ (A ∪ B) = C ∩ (A ∪ C) = C."
+      );
+      add(sangat_sulit, 1, "Operasi & Perampatan Himpunan", "Himpunan Kuasa P(A)",
+        "Berapakah banyaknya pasangan terurut (X, Y) sehingga X ⊆ Y ⊆ {1, 2, 3}?",
+        ["8", "16", "27", "64"], 2,
+        "Untuk setiap elemen e ∈ {1, 2, 3}, ada 3 kemungkinan posisi: (1) e ∈ X dan e ∈ Y, (2) e ∉ X dan e ∈ Y, (3) e ∉ X dan e ∉ Y.\nTotal pasangan = 3³ = 27."
+      );
+      add(sangat_sulit, 1, "Operasi & Perampatan Himpunan", "Operasi Himpunan Kompleks",
+        "Diketahui |A| = 10, |B| = 12, dan |A ⊕ B| = 14. Berapakah nilai dari |A ∩ B|?",
+        ["3", "4", "5", "6"], 1,
+        "Gunakan identitas |A ⊕ B| = |A| + |B| − 2|A ∩ B|.\n14 = 10 + 12 − 2|A ∩ B| ⇒ 2|A ∩ B| = 8 ⇒ |A ∩ B| = 4."
+      );
+      add(sangat_sulit, 1, "Operasi & Perampatan Himpunan", "Operasi Himpunan Kompleks",
+        "Dalam sebuah semesta U dengan |U| = 30, diketahui |A| = 18, |B| = 15, dan |(A ∪ B)ᶜ| = 5. Berapakah nilai dari |A ⊕ B|?",
+        ["12", "14", "17", "25"], 2,
+        "|A ∪ B| = 30 − 5 = 25.\n|A ∩ B| = 18 + 15 − 25 = 8.\n|A ⊕ B| = |A ∪ B| − |A ∩ B| = 25 − 8 = 17."
+      );
+      add(sangat_sulit, 1, "Aljabar Himpunan & Dualitas", "Hukum Penyerapan & De Morgan",
+        "Bentuk paling sederhana dari ekspresi (Aᶜ ∩ (A ∪ B))ᶜ adalah...",
+        ["A ∪ Bᶜ", "Aᶜ ∪ B", "A ∩ Bᶜ", "A ∪ B"], 0,
+        "Aᶜ ∩ (A ∪ B) = (Aᶜ ∩ A) ∪ (Aᶜ ∩ B) = ∅ ∪ (Aᶜ ∩ B) = Aᶜ ∩ B.\nKomplemennya adalah (Aᶜ ∩ B)ᶜ = A ∪ Bᶜ."
+      );
+      add(sangat_sulit, 1, "Konsep Dasar & Jenis Himpunan", "Himpunan Kelipatan",
+        "Pada semesta ℕ, misalkan G={2x}, T={3x}, dan E={4x}. Banyaknya anggota dari himpunan ((G ∩ T) − E) yang kurang dari 50 adalah...",
+        ["3", "4", "5", "8"], 1,
+        "G ∩ T adalah kelipatan 6 di bawah 50: {6, 12, 18, 24, 30, 36, 42, 48}.\nBuang yang kelipatan 4 (12, 24, 36, 48).\nSisa: {6, 18, 30, 42} (4 anggota)."
+      );
+      add(sangat_sulit, 1, "Operasi & Perampatan Himpunan", "Himpunan Berpasangan",
+        "Diketahui A = {1, 2, 3}. Banyaknya pasangan himpunan bagian (X, Y) dari A sedemikian sehingga X ∩ Y = ∅ adalah...",
+        ["8", "16", "27", "64"], 2,
+        "Untuk setiap elemen e ∈ {1, 2, 3}, ada 3 pilihan agar X ∩ Y = ∅: hanya di X, hanya di Y, atau tidak di keduanya.\nTotal pasangan = 3³ = 27."
+      );
+
+      // --- SANGAT SULIT: SEGMEN 2 (12 Soal) ---
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Analisis Soal UAS Relasi",
+        "Pada A = {1,2,3,4,5}, diberikan R = {(1,1),(1,2),(2,2),(2,4),(1,4),(4,4),(3,3),(3,5),(5,2),(5,5)}. Kombinasi sifat yang TEPAT dimiliki R adalah...",
+        ["Refleksif, anti-simetris, tidak simetris, tidak transitif", "Refleksif, simetris, tidak anti-simetris, transitif", "Non-refleksif, anti-simetris, transitif", "Relasi ekuivalen"], 0,
+        "• Refleksif: semua (1,1)..(5,5) ada.\n• Anti-simetris: tak ada (a,b) dan (b,a) untuk a ≠ b.\n• Tidak simetris: ada (1,2) tanpa (2,1).\n• Tidak transitif: ada (3,5) dan (5,2) tanpa (3,2)."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Kombinatorika Relasi",
+        "Untuk himpunan A dengan |A| = 3, berapakah banyaknya relasi berbeda dari A ke A yang bersifat REFLEKSIF?",
+        ["64", "128", "256", "512"], 0,
+        "Ada 3² = 9 pasangan total. Sebanyak 3 pasangan diagonal wajib ada.\nSisa 9 − 3 = 6 pasangan bebas: 2⁶ = 64 relasi refleksif."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Kombinatorika Relasi",
+        "Untuk himpunan A dengan |A| = 3, berapakah banyaknya relasi berbeda pada A yang bersifat SIMETRIS?",
+        ["32", "64", "128", "512"], 1,
+        "Ada 3 pasangan diagonal (bebas) dan C(3,2) = 3 pasang non-diagonal (tiap pasang {a,b} harus sama-sama ada atau tidak ada).\nTotal = 2^(3 + 3) = 2⁶ = 64."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Kombinatorika Relasi",
+        "Untuk himpunan A dengan |A| = 3, berapakah banyaknya relasi yang bersifat REFLEKSIF sekaligus SIMETRIS?",
+        ["4", "8", "16", "64"], 1,
+        "Diagonal (3 pasangan) wajib ada (1 cara). Sisa 3 pasangan tak berurutan {1,2}, {1,3}, {2,3} bebas dipilih: 2³ = 8."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Kombinatorika Relasi",
+        "Untuk himpunan A dengan |A| = 2, berapakah banyaknya relasi yang bersifat ANTI-SIMETRIS pada A?",
+        ["8", "12", "16", "4"], 1,
+        "2 pasangan diagonal bebas: 2² = 4 cara. Untuk pasang {1, 2}, ada 3 pilihan: hanya (1,2), hanya (2,1), atau tidak keduanya.\nTotal = 4 × 3 = 12."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Analisis Relasi",
+        "Jika R adalah relasi yang bersifat IRREFLEKSIF dan TRANSITIF pada himpunan A, maka R PASTI bersifat...",
+        ["Refleksif", "Simetris", "Anti-simetris", "Ekuivalen"], 2,
+        "Andai ada a ≠ b dengan (a,b) ∈ R dan (b,a) ∈ R. Oleh transitif, (a,a) harus ada di R — kontradiksi dengan irrefleksif! Jadi R pasti anti-simetris."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Kombinatorika Relasi",
+        "Berapakah banyaknya relasi pada himpunan A = {1, 2, 3} yang sekaligus REFLEKSIF, SIMETRIS, dan ANTI-SIMETRIS?",
+        ["0", "1", "2", "8"], 1,
+        "Refleksif mewajibkan semua loop ada; simetris + anti-simetris melarang adanya pasangan non-diagonal.\nHanya ada tepat 1 relasi, yaitu relasi identitas {(1,1), (2,2), (3,3)}."
+      );
+      add(sangat_sulit, 2, "Operasi, Invers & Komposisi Relasi", "Komposisi & Sifat",
+        "Misalkan R = {(1, 2), (2, 1), (3, 3)} pada A = {1, 2, 3}. Nilai dari R² = R ∘ R adalah...",
+        ["{(1, 1), (2, 2), (3, 3)}", "{(1, 2), (2, 1), (3, 3)}", "{(1, 1), (2, 2)}", "A × A"], 0,
+        "1→2→1 ⇒ (1,1); 2→1→2 ⇒ (2,2); 3→3→3 ⇒ (3,3).\nJadi R² adalah relasi identitas {(1,1), (2,2), (3,3)}."
+      );
+      add(sangat_sulit, 2, "Operasi, Invers & Komposisi Relasi", "Operasi pada Relasi",
+        "Pada himpunan A = {1, 2, 3}, jika R adalah relasi yang bersifat transitif dan S = R⁻¹ adalah inversnya, maka S...",
+        ["Pasti irrefleksif", "Pasti transitif", "Belum tentu transitif", "Pasti simetris"], 1,
+        "Ambil (a,b), (b,c) ∈ R⁻¹. Maka (b,a), (c,b) ∈ R. Karena R transitif, (c,a) ∈ R, sehingga (a,c) ∈ R⁻¹. Jadi R⁻¹ pasti transitif."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Relasi Ekuivalen",
+        "Manakah di antara relasi berikut pada ℤ (bilangan bulat) yang BUKAN relasi ekuivalen?",
+        ["aRb ⇔ a ≡ b (mod 4)", "aRb ⇔ a² = b²", "aRb ⇔ |a − b| ≤ 1", "aRb ⇔ a − b habis dibagi 3"], 2,
+        "|a − b| ≤ 1 refleksif dan simetris, tetapi GAGAL transitif: |1 − 2| ≤ 1 dan |2 − 3| ≤ 1, namun |1 − 3| = 2 > 1."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Jumlah Pasangan Relasi",
+        "Diberikan himpunan A dengan |A| = 4. Jika relasi R pada A bersifat ekuivalen dan membagi A menjadi tepat dua kelas berukuran 2 dan 2, berapakah n(R)?",
+        ["4", "6", "8", "10"], 2,
+        "Setiap kelas berukuran 2 membentuk 2² = 4 pasangan terurut saling berelasi.\nKarena ada 2 kelas terpisah, n(R) = 2² + 2² = 4 + 4 = 8."
+      );
+      add(sangat_sulit, 2, "Sifat-Sifat Relasi", "Relasi Ekuivalen",
+        "Jika R₁ dan R₂ adalah dua relasi ekuivalen pada A = {1, 2, 3}, manakah operasi berikut yang DIJAMIN tetap merupakan relasi ekuivalen?",
+        ["R₁ ∪ R₂", "R₁ ∩ R₂", "R₁ − R₂", "R₁ ⊕ R₂"], 1,
+        "Irisan dua relasi ekuivalen selalu mempertahankan ketiga sifat refleksif, simetris, dan transitif. (Gabungan bisa gagal transitif)."
+      );
+
+      // --- SANGAT SULIT: SEGMEN 3 (13 Soal) ---
+      add(sangat_sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Kombinatorika Fungsi",
+        "Diberikan |A| = 3 dan |B| = 4. Berapakah banyaknya fungsi INJEKTIF yang dapat dibentuk dari A ke B?",
+        ["12", "24", "64", "81"], 1,
+        "Permutasi P(4, 3) = 4 × 3 × 2 = 24 fungsi injektif."
+      );
+      add(sangat_sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Kombinatorika Fungsi",
+        "Diberikan |A| = 4 dan |B| = 2. Berapakah banyaknya fungsi SURJEKTIF dari A ke B?",
+        ["8", "12", "14", "16"], 2,
+        "Total fungsi = 2⁴ = 16.\nFungsi yang tidak surjektif hanya ada 2 (semua ke b₁, atau semua ke b₂).\nJadi fungsi surjektif = 16 − 2 = 14."
+      );
+      add(sangat_sulit, 3, "Invers & Komposisi Fungsi", "Invers Komposisi",
+        "Diberikan g(x) = x + 3 dan f(x) = 2x − 1. Jika (f ∘ g)⁻¹(k) = 4, berapakah nilai k?",
+        ["11", "13", "15", "17"], 1,
+        "(f ∘ g)⁻¹(k) = 4 ⇔ (f ∘ g)(4) = k.\ng(4) = 7, lalu f(7) = 2(7) − 1 = 13. Jadi k = 13."
+      );
+      add(sangat_sulit, 3, "Invers & Komposisi Fungsi", "Komposisi Iteratif",
+        "Diberikan f(x) = 2x + 1. Jika fⁿ(x) menyatakan komposisi f sebanyak n kali, nilai dari f³(2) adalah...",
+        ["15", "19", "23", "31"], 2,
+        "f¹(2) = 2(2)+1 = 5.\nf²(2) = 2(5)+1 = 11.\nf³(2) = 2(11)+1 = 23."
+      );
+      add(sangat_sulit, 3, "Invers & Komposisi Fungsi", "Komposisi Fungsi",
+        "Jika f(x − 2) = 3x + 4 dan g(x) = 2x − 1, maka nilai dari (f ∘ g)(3) adalah...",
+        ["21", "25", "27", "31"], 1,
+        "g(3) = 2(3) − 1 = 5.\nUntuk mencari f(5), atur x − 2 = 5 ⇒ x = 7.\nf(5) = 3(7) + 4 = 25."
+      );
+      add(sangat_sulit, 3, "Invers & Komposisi Fungsi", "Invers Pecahan Linear",
+        "Diketahui f(x) = (2x − 3)/(x + 4) untuk x ≠ −4. Nilai dari f⁻¹(1) adalah...",
+        ["5", "7", "−7", "1"], 1,
+        "Cari x sehingga (2x − 3)/(x + 4) = 1 ⇒ 2x − 3 = x + 4 ⇒ x = 7."
+      );
+      add(sangat_sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Representasi Python",
+        "Perhatikan kode Python:\n\ndef f(x):\n    if x <= 1: return 2\n    return f(x - 1) + 2*x\n\nBerapakah nilai dari f(4)?",
+        ["18", "20", "22", "24"], 1,
+        "f(1) = 2\nf(2) = f(1) + 4 = 6\nf(3) = f(2) + 6 = 12\nf(4) = f(3) + 8 = 20."
+      );
+      add(sangat_sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Representasi Python",
+        "Perhatikan kode Python:\n\ndef h(x):\n    return (x + 5) if x % 2 == 0 else (2*x - 1)\n\nBerapakah nilai h(h(h(2)))?",
+        ["13", "18", "25", "27"], 0,
+        "h(2) = 2 + 5 = 7 (genap).\nh(7) = 2(7) − 1 = 13 (ganjil).\nh(13) = 2(13) − 1 = 25? Wait: 13 ganjil -> 25!"
+      );
+      // Koreksi akurat
+      sangat_sulit.pop();
+      add(sangat_sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Representasi Python",
+        "Perhatikan kode Python:\n\ndef h(x):\n    return (x + 5) if x % 2 == 0 else (2*x - 1)\n\nBerapakah nilai dari h(h(h(2)))?",
+        ["13", "18", "25", "27"], 2,
+        "2 genap ⇒ h(2) = 2 + 5 = 7.\n7 ganjil ⇒ h(7) = 2(7) − 1 = 13.\n13 ganjil ⇒ h(13) = 2(13) − 1 = 25."
+      );
+      add(sangat_sulit, 3, "Invers & Komposisi Fungsi", "Invers Diri Sendiri (Involusi)",
+        "Untuk nilai konstanta c berapakah fungsi f(x) = (cx + 1)/(x − 3) (x ≠ 3) memenuhi f(f(x)) = x (fungsi invers dirinya sendiri)?",
+        ["c = −3", "c = 3", "c = 1", "c = −1"], 1,
+        "Invers dari (ax + b)/(cx + d) adalah (−dx + b)/(cx − a).\nAgar f = f⁻¹, haruslah a = −d. Di sini d = −3 sehingga c = 3."
+      );
+      add(sangat_sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Jenis Fungsi ℝ → ℝ",
+        "Diberikan f: ℤ → ℤ dengan f(x) = x + 1 jika x genap, dan f(x) = x − 1 jika x ganjil. Sifat fungsi f adalah...",
+        ["Injektif tetapi tidak surjektif", "Surjektif tetapi tidak injektif", "Bijektif sekaligus f⁻¹ = f", "Tidak injektif dan tidak surjektif"], 2,
+        "f menukar setiap pasangan (2k, 2k+1) saling berbalasan: f(f(x)) = x untuk semua x ∈ ℤ.\nMaka f pasti bijektif dan merupakan invers bagi dirinya sendiri."
+      );
+      add(sangat_sulit, 3, "Invers & Komposisi Fungsi", "Analisis Domain Komposisi",
+        "Jika f(x) = √(x − 2) dan g(x) = 6 − x, maka domain real terbesar agar komposisi (f ∘ g)(x) terdefinisi adalah...",
+        ["x ≤ 4", "x ≥ 4", "2 ≤ x ≤ 6", "x ≥ 2"], 0,
+        "Syarat f(g(x)) terdefinisi: g(x) ≥ 2 ⇒ 6 − x ≥ 2 ⇒ x ≤ 4."
+      );
+      add(sangat_sulit, 3, "Invers & Komposisi Fungsi", "Invers & Komposisi 3 Fungsi",
+        "Diketahui f, g, h adalah fungsi bijektif dengan h = f ∘ g. Jika f⁻¹(y) = 3y dan g⁻¹(y) = y + 2, berapakah nilai h⁻¹(1)?",
+        ["3", "5", "7", "9"], 1,
+        "h⁻¹(1) = (f ∘ g)⁻¹(1) = g⁻¹(f⁻¹(1)).\nf⁻¹(1) = 3(1) = 3.\ng⁻¹(3) = 3 + 2 = 5."
+      );
+      add(sangat_sulit, 3, "Definisi & Jenis-Jenis Fungsi", "Jumlah Fungsi",
+        "Jika |A| = 3 dan |B| = 3, berapa banyak fungsi dari A ke B yang TIDAK injektif?",
+        ["6", "18", "21", "27"], 2,
+        "Total semua fungsi A → B adalah 3³ = 27.\nFungsi yang injektif (sekaligus bijektif) ada 3! = 6.\nMaka yang tidak injektif = 27 − 6 = 21."
+      );
+
+      // --- SANGAT SULIT: SEGMEN 4 (10 Soal) ---
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 3 Himpunan",
+        "Dari 120 mahasiswa TI, 60 menguasai Python (P), 55 Java (J), 50 C++ (C). Sebanyak 25 menguasai P&J, 22 P&C, 18 J&C, dan 10 menguasai ketiganya. Berapa yang menguasai TEPAT DUA bahasa?",
+        ["35", "40", "45", "65"], 0,
+        "P&J saja = 25 − 10 = 15.\nP&C saja = 22 − 10 = 12.\nJ&C saja = 18 − 10 = 8.\nTotal tepat dua bahasa = 15 + 12 + 8 = 35 mahasiswa."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 3 Himpunan",
+        "Dari soal sebelumnya (60 Python, 55 Java, 50 C++; P&J=25, P&C=22, J&C=18, ketiganya=10; total 120), berapa mahasiswa yang TIDAK menguasai satu pun bahasa tersebut?",
+        ["10", "15", "20", "25"], 0,
+        "|P ∪ J ∪ C| = (60 + 55 + 50) − (25 + 22 + 18) + 10 = 165 − 65 + 10 = 110.\nTidak menguasai ketiganya = 120 − 110 = 10 mahasiswa."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 3 Himpunan",
+        "Dari 120 mahasiswa (60 P, 55 J, 50 C; P&J=25, P&C=22, J&C=18, ketiganya=10), berapa mahasiswa yang HANYA menguasai Python saja?",
+        ["13", "23", "25", "35"], 1,
+        "Hanya Python = |P| − (P&J saja) − (P&C saja) − |P∩J∩C|\n= 60 − 15 − 12 − 10 = 23 mahasiswa."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 3 Himpunan",
+        "Berapa banyak bilangan bulat dari 1 sampai 120 yang habis dibagi 2, 3, ATAU 5?",
+        ["84", "88", "92", "96"], 1,
+        "|2|=60, |3|=40, |5|=24.\n|6|=20, |10|=12, |15|=8.\n|30|=4.\nTotal = (60+40+24) − (20+12+8) + 4 = 124 − 40 + 4 = 88."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Kuantor Bersarang",
+        "Pada semesta bilangan bulat ℤ, bandingkan nilai kebenaran:\n(P) ∀x ∈ ℤ, ∃y ∈ ℤ, x + y = 0\n(Q) ∃y ∈ ℤ, ∀x ∈ ℤ, x + y = 0\nManakah kesimpulan yang benar?",
+        ["P benar dan Q benar", "P benar dan Q salah", "P salah dan Q benar", "P salah dan Q salah"], 1,
+        "(P) benar karena y = −x selalu bisa dipilih berbeda-beda untuk tiap x.\n(Q) salah karena tidak ada satu konstanta y tunggal yang membuat x + y = 0 untuk semua x ∈ ℤ."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Kuantor Bersarang",
+        "Bentuk negasi paling tepat dari pernyataan '∀x ∈ ℝ, ∃y ∈ ℝ, (x < y ∧ y² > 1)' adalah...",
+        ["∃x ∈ ℝ, ∀y ∈ ℝ, (x ≥ y ∨ y² ≤ 1)", "∃x ∈ ℝ, ∀y ∈ ℝ, (x ≥ y ∧ y² ≤ 1)", "∀x ∈ ℝ, ∃y ∈ ℝ, (x ≥ y ∨ y² ≤ 1)", "∃x ∈ ℝ, ∃y ∈ ℝ, (x < y → y² ≤ 1)"], 0,
+        "Balik kuantor ∀↔∃, lalu gunakan Hukum De Morgan pada ∧ menjadi ∨ serta negasikan tiap pertidaksamaan: ∃x ∈ ℝ, ∀y ∈ ℝ, (x ≥ y ∨ y² ≤ 1)."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Simbolis & Kuantor",
+        "Diketahui premis: '∀x ((A(x) → I(x)) ∧ (I(x) → D(x)))'. Jika ditemukan suatu server s dengan status A(s) benar dan D(s) salah, kesimpulannya adalah...",
+        ["Premis tetap bernilai benar", "I(s) pasti benar", "Premis tersebut bernilai SALAH (terjadi kontradiksi)", "A(s) harus diabaikan"], 2,
+        "Karena A(s) → I(s) dan I(s) → D(s) maka secara silogisme A(s) → D(s). Fakta A(s)=B dan D(s)=S menggugurkan kuantor universal ∀x."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Komposisi Fungsi Berantai",
+        "Pada sistem klasifikasi logistik 3 tingkat f(berat) → kategori, g(kategori) → biaya, h(biaya) → diskon (≥Rp100rb diskon 10%, selain itu 0%). Biaya bersih setelah diskon untuk Dimas (22 kg) dan Tari (14 kg) berturut-turut adalah...",
+        ["Rp135.000 dan Rp90.000", "Rp135.000 dan Rp81.000", "Rp150.000 dan Rp90.000", "Rp120.000 dan Rp81.000"], 0,
+        "Dimas (22 kg) → Kargo → Rp150.000 (≥100rb, diskon 10% = 15rb) ⇒ bayar Rp135.000.\nTari (14 kg) → Besar → Rp90.000 (<100rb, diskon 0%) ⇒ bayar Rp90.000."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Logika Kuantor Bersarang",
+        "Jika U = {1, 2, 3}, manakah pernyataan berikut yang bernilai BENAR?",
+        ["∀x ∈ U, ∀y ∈ U, x + y ≤ 5", "∃x ∈ U, ∀y ∈ U, x · y = y", "∀x ∈ U, ∃y ∈ U, x · y = 6", "∃x ∈ U, ∀y ∈ U, x > y"], 1,
+        "Pilih x = 1 ∈ U. Untuk seluruh y ∈ U = {1, 2, 3}, berlaku 1 · y = y. Jadi '∃x ∀y, x·y = y' bernilai BENAR."
+      );
+      add(sangat_sulit, 4, "Inklusi-Eksklusi & Pemodelan", "Inklusi-Eksklusi 3 Himpunan",
+        "Sebanyak 80 mahasiswa diuji pada 3 modul (M1, M2, M3). Jika diketahui setiap modul diluluskan oleh tepat 50 mahasiswa, tidak ada yang gagal semua, dan tidak ada yang lulus ketiganya, berapa mahasiswa yang lulus TEPAT SATU modul?",
+        ["0", "10", "20", "40"], 1,
+        "Misalkan a = lulus tepat 1, b = lulus tepat 2.\na + b = 80.\nJumlah kelulusan = a + 2b = 50 + 50 + 50 = 150.\nKurangkan: b = 150 − 80 = 70, maka a = 80 − 70 = 10 mahasiswa."
+      );
+
+      return { normal, sulit, sangat_sulit };
+    }
+
+    const QUESTION_BANK = buildQuestionBank();
+
+    // =========================================================================
+    // 3. STATE & LOCAL STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'math_quest_uas_stats_v1';
+    let stats = loadStats();
+
+    function defaultStats() {
+      return {
+        xp: 0,
+        answered: 0,
+        correct: 0,
+        wrong: 0,
+        curStreak: 0,
+        bestStreak: 0
+      };
+    }
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultStats();
+        return Object.assign(defaultStats(), JSON.parse(raw));
+      } catch (e) {
+        return defaultStats();
+      }
+    }
+
+    function saveStats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch (e) {}
+      renderDashboardStats();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden-view');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden-view'), 2200);
+    }
+
+    // =========================================================================
+    // 4. VIEW NAVIGATION
+    // =========================================================================
+    function showView(viewName) {
+      const views = ['dashboard', 'materi', 'quiz-select', 'quiz-run', 'quiz-result'];
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (el) el.classList.toggle('hidden-view', v !== viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openResetModal() {
+      document.getElementById('modal-reset').classList.remove('hidden-view');
+    }
+    function closeResetModal() {
+      document.getElementById('modal-reset').classList.add('hidden-view');
+    }
+    function confirmResetProgress() {
+      stats = defaultStats();
+      saveStats();
+      closeResetModal();
+      showToast('Progres berhasil di-reset!');
+    }
+
+    // =========================================================================
+    // 5. DASHBOARD RENDER
+    // =========================================================================
+    function renderDashboardStats() {
+      const acc = stats.answered > 0 ? Math.round((stats.correct / stats.answered) * 100) : 0;
+      document.getElementById('stat-xp').textContent = stats.xp;
+      document.getElementById('stat-xp-bar').style.width = Math.min(100, (stats.xp / 2000) * 100) + '%';
+      document.getElementById('stat-answered').textContent = stats.answered;
+      document.getElementById('stat-correct').textContent = stats.correct;
+      document.getElementById('stat-wrong').textContent = stats.wrong;
+      document.getElementById('stat-accuracy').textContent = acc + '%';
+      document.getElementById('stat-streak').textContent = stats.bestStreak + ' 🔥';
+      document.getElementById('stat-cur-streak').textContent = stats.curStreak;
+
+      let rank = 'NOVICE';
+      if (stats.xp >= 1500) rank = 'GRANDMASTER';
+      else if (stats.xp >= 800) rank = 'WIZARD';
+      else if (stats.xp >= 400) rank = 'KNIGHT';
+      else if (stats.xp >= 150) rank = 'APPRENTICE';
+      document.getElementById('hero-rank-label').textContent = 'RANK: ' + rank;
+    }
+
+    function renderDashboardSegments() {
+      const grid = document.getElementById('dashboard-segments-grid');
+      grid.innerHTML = CURRICULUM.map(seg => {
+        const subCount = seg.materi.reduce((acc, m) => acc + m.submateri.length, 0);
+        return `
+          <div onclick="openMateriSegment(${seg.id})" class="pixel-box bg-cardDark p-5 cursor-pointer pixel-card-hover flex flex-col justify-between gap-4" style="border-color:${seg.accentHex}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-silk text-xs font-bold px-2 py-1 border-2 border-[#0f1017] text-[#1a1b26]" style="background:${seg.accentHex}">${seg.code}</span>
+                <span class="text-[11px] text-textMuted font-mono">${seg.materi.length} Materi • ${subCount} Sub</span>
+              </div>
+              <h4 class="font-pixel text-xs sm:text-sm text-textLight leading-relaxed">${seg.title}</h4>
+              <p class="text-xs text-textMuted leading-relaxed">${seg.summary}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2 border-t-2 border-borderPx">
+              ${seg.materi.map(m => `<span class="text-[10px] bg-[#161822] border border-borderPx px-2 py-1 text-textLight">${m.title}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 6. MATERI HIERARCHICAL VIEW
+    // =========================================================================
+    let curSegId = 1;
+    let curMatId = '1-1';
+    let curSubId = '1-1-1';
+
+    function openMateriSegment(segId) {
+      const seg = CURRICULUM.find(s => s.id === segId) || CURRICULUM[0];
+      curSegId = seg.id;
+      curMatId = seg.materi[0].id;
+      curSubId = seg.materi[0].submateri[0].id;
+      renderMateriView();
+      showView('materi');
+    }
+
+    function selectSubmateri(segId, matId, subId) {
+      curSegId = segId;
+      curMatId = matId;
+      curSubId = subId;
+      renderMateriView();
+    }
+
+    function renderMateriView() {
+      const tabs = document.getElementById('materi-segment-tabs');
+      tabs.innerHTML = CURRICULUM.map(seg => {
+        const active = seg.id === curSegId;
+        return `
+          <button onclick="openMateriSegment(${seg.id})" class="pixel-btn p-3 text-left ${active ? 'bg-goldPx text-[#1a1b26]' : 'bg-cardDark text-textLight'}">
+            <div class="font-silk text-[10px] ${active ? 'text-[#1a1b26]' : 'text-textMuted'}">${seg.code}</div>
+            <div class="font-silk text-xs font-bold truncate mt-0.5">${seg.title}</div>
+          </button>
+        `;
+      }).join('');
+
+      const seg = CURRICULUM.find(s => s.id === curSegId);
+      const sidebar = document.getElementById('materi-sidebar');
+      sidebar.innerHTML = `
+        <div class="border-b-2 border-borderPx pb-2">
+          <p class="font-silk text-xs" style="color:${seg.accentHex}">${seg.code}: ${seg.title}</p>
+        </div>
+        <div class="space-y-4">
+          ${seg.materi.map(m => `
+            <div class="space-y-1.5">
+              <p class="font-silk text-[11px] text-goldPx">▸ ${m.title}</p>
+              <div class="space-y-1 pl-2 border-l-2 border-borderPx">
+                ${m.submateri.map(sub => {
+                  const isAct = sub.id === curSubId;
+                  return `
+                    <button onclick="selectSubmateri(${seg.id}, '${m.id}', '${sub.id}')"
+                      class="w-full text-left text-xs px-2.5 py-2 border-2 transition ${isAct ? 'bg-[#161822] border-cyanPx text-cyanPx font-bold' : 'bg-transparent border-transparent text-textLight hover:bg-[#1e2130]'}">
+                      ${sub.title}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      const mat = seg.materi.find(m => m.id === curMatId) || seg.materi[0];
+      const sub = mat.submateri.find(s => s.id === curSubId) || mat.submateri[0];
+
+      const content = document.getElementById('materi-content');
+      content.innerHTML = `
+        <div class="flex flex-wrap gap-2 font-silk text-[10px]">
+          <span class="bg-[#161822] border border-cyanPx text-cyanPx px-2 py-1">${seg.code}</span>
+          <span class="bg-[#161822] border border-purplePx text-purplePx px-2 py-1">${mat.title}</span>
+        </div>
+        <h3 class="font-pixel text-sm sm:text-base text-goldPx leading-relaxed border-b-2 border-borderPx pb-3">
+          ${sub.title}
+        </h3>
+        <div class="space-y-3 leading-relaxed">
+          ${sub.content}
+        </div>
+        <div class="pixel-box bg-[#161822] border-greenPx p-4 space-y-1">
+          <p class="font-silk text-xs text-greenPx">★ CONTOH CEPAT</p>
+          <p class="text-xs sm:text-sm text-textLight">${sub.example}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. QUIZ ENGINE
+    // =========================================================================
+    let quizState = {
+      difficulty: 'normal',
+      filterSeg: 'ALL',
+      questions: [],
+      index: 0,
+      answers: {}, // qId -> chosenIdx
+      doubts: {},  // qId -> bool
+      showExp: false
+    };
+
+    const DIFF_META = {
+      normal: { label: 'NORMAL', cls: 'bg-greenPx text-[#1a1b26]', xp: 10 },
+      sulit: { label: 'SULIT', cls: 'bg-orangePx text-[#1a1b26]', xp: 20 },
+      sangat_sulit: { label: 'SANGAT SULIT', cls: 'bg-redPx text-[#1a1b26]', xp: 35 }
+    };
+
+    function startQuiz(diff) {
+      const segFilter = document.getElementById('quiz-segment-filter').value;
+      const pool = QUESTION_BANK[diff] || QUESTION_BANK.normal;
+      const filtered = segFilter === 'ALL' ? pool : pool.filter(q => String(q.seg) === segFilter);
+
+      quizState = {
+        difficulty: diff,
+        filterSeg: segFilter,
+        questions: filtered,
+        index: 0,
+        answers: {},
+        doubts: {},
+        showExp: false
+      };
+
+      const meta = DIFF_META[diff];
+      const badge = document.getElementById('q-diff-badge');
+      badge.textContent = meta.label;
+      badge.className = `font-silk text-xs font-bold px-2.5 py-1 border-2 border-[#0f1017] ${meta.cls}`;
+      document.getElementById('q-seg-filter-badge').textContent = segFilter === 'ALL' ? 'Semua Segmen' : `Segmen ${segFilter}`;
+      document.getElementById('q-total-num').textContent = filtered.length;
+      document.getElementById('q-grid-count').textContent = `1–${filtered.length}`;
+
+      renderQuestion();
+      showView('quiz-run');
+    }
+
+    function retryQuiz() {
+      startQuiz(quizState.difficulty);
+    }
+
+    function renderQuestion() {
+      const q = quizState.questions[quizState.index];
+      if (!q) return;
+
+      document.getElementById('q-current-num').textContent = quizState.index + 1;
+      document.getElementById('q-label-seg').textContent = `Segmen ${q.seg}`;
+      document.getElementById('q-label-mat').textContent = q.mat;
+      document.getElementById('q-label-sub').textContent = q.sub;
+      document.getElementById('q-text').textContent = q.q;
+
+      const chosen = quizState.answers[q.id];
+      const letters = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('q-options');
+
+      optContainer.innerHTML = q.options.map((opt, idx) => {
+        let styleCls = 'bg-[#161822] border-borderPx text-textLight hover:border-cyanPx';
+        if (chosen !== undefined) {
+          if (idx === q.answer) {
+            styleCls = 'bg-greenPx/20 border-greenPx text-greenPx';
+          } else if (idx === chosen && chosen !== q.answer) {
+            styleCls = 'bg-redPx/20 border-redPx text-redPx';
+          } else {
+            styleCls = 'bg-[#161822] border-borderPx text-textMuted opacity-75';
+          }
+        }
+        return `
+          <button onclick="selectAnswer(${idx})" ${chosen !== undefined ? 'disabled' : ''}
+            class="w-full text-left border-3 border-2 p-3.5 rounded flex items-start gap-3 transition ${styleCls}">
+            <span class="font-silk text-xs px-2 py-0.5 border border-current shrink-0">${letters[idx]}</span>
+            <span class="text-xs sm:text-sm leading-relaxed">${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Explanation
+      const expBox = document.getElementById('q-explanation-box');
+      const expText = document.getElementById('q-explanation-text');
+      expText.textContent = q.explanation;
+      const shouldShow = quizState.showExp || chosen !== undefined;
+      expBox.classList.toggle('hidden-view', !shouldShow);
+
+      // Doubt button
+      const doubtBtn = document.getElementById('btn-doubt');
+      doubtBtn.textContent = quizState.doubts[q.id] ? '★ RAGU-RAGU AKTIF' : '? RAGU-RAGU';
+
+      // Prev / Next
+      document.getElementById('btn-prev').disabled = quizState.index === 0;
+      document.getElementById('btn-next').textContent = quizState.index === quizState.questions.length - 1 ? 'SELESAI ✓' : 'NEXT →';
+
+      // Session score counters
+      let cor = 0, wrg = 0;
+      quizState.questions.forEach(item => {
+        if (quizState.answers[item.id] !== undefined) {
+          if (quizState.answers[item.id] === item.answer) cor++;
+          else wrg++;
+        }
+      });
+      document.getElementById('q-session-correct').textContent = `${cor} Benar`;
+      document.getElementById('q-session-wrong').textContent = `${wrg} Salah`;
+
+      // Grid
+      const grid = document.getElementById('q-grid');
+      grid.innerHTML = quizState.questions.map((item, i) => {
+        let cls = 'bg-[#161822] text-textMuted';
+        const ans = quizState.answers[item.id];
+        if (ans !== undefined) {
+          cls = ans === item.answer ? 'bg-greenPx text-[#1a1b26] font-bold' : 'bg-redPx text-[#1a1b26] font-bold';
+        } else if (quizState.doubts[item.id]) {
+          cls = 'bg-orangePx text-[#1a1b26] font-bold';
+        }
+        const curBorder = i === quizState.index ? 'border-goldPx ring-2 ring-goldPx' : 'border-borderPx';
+        return `<button onclick="jumpQuestion(${i})" class="q-grid-btn py-1.5 ${cls} ${curBorder}">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function selectAnswer(idx) {
+      const q = quizState.questions[quizState.index];
+      if (!q || quizState.answers[q.id] !== undefined) return;
+
+      quizState.answers[q.id] = idx;
+      stats.answered++;
+      if (idx === q.answer) {
+        stats.correct++;
+        stats.curStreak++;
+        if (stats.curStreak > stats.bestStreak) stats.bestStreak = stats.curStreak;
+        stats.xp += DIFF_META[quizState.difficulty].xp;
+      } else {
+        stats.wrong++;
+        stats.curStreak = 0;
+      }
+      saveStats();
+      renderQuestion();
+    }
+
+    function toggleMarkDoubt() {
+      const q = quizState.questions[quizState.index];
+      quizState.doubts[q.id] = !quizState.doubts[q.id];
+      renderQuestion();
+    }
+
+    function toggleExplanation() {
+      quizState.showExp = !quizState.showExp;
+      renderQuestion();
+    }
+
+    function jumpQuestion(i) {
+      quizState.index = i;
+      quizState.showExp = false;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (quizState.index > 0) {
+        quizState.index--;
+        quizState.showExp = false;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (quizState.index < quizState.questions.length - 1) {
+        quizState.index++;
+        quizState.showExp = false;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      const total = quizState.questions.length;
+      let cor = 0, wrg = 0;
+      quizState.questions.forEach(item => {
+        if (quizState.answers[item.id] !== undefined) {
+          if (quizState.answers[item.id] === item.answer) cor++;
+          else wrg++;
+        }
+      });
+      const unanswered = total - (cor + wrg);
+      const acc = total > 0 ? Math.round((cor / total) * 100) : 0;
+
+      let rank = 'C';
+      let desc = 'Terus berlatih! Buka kembali Rangkuman Materi untuk memperkuat konsep.';
+      if (acc >= 90) { rank = 'S+'; desc = 'LEGENDARIS! Kamu sangat siap menghadapi UAS!'; }
+      else if (acc >= 80) { rank = 'S'; desc = 'Luar biasa! Penguasaan materi sangat solid.'; }
+      else if (acc >= 70) { rank = 'A'; desc = 'Bagus sekali! Sedikit lagi menuju sempurna.'; }
+      else if (acc >= 55) { rank = 'B'; desc = 'Cukup baik, perhatikan pembahasan pada soal yang salah.'; }
+
+      document.getElementById('res-diff-label').textContent = 'LEVEL: ' + DIFF_META[quizState.difficulty].label;
+      document.getElementById('res-rank-title').textContent = 'RANK: ' + rank;
+      document.getElementById('res-rank-desc').textContent = desc;
+      document.getElementById('res-correct').textContent = cor;
+      document.getElementById('res-wrong').textContent = wrg;
+      document.getElementById('res-accuracy').textContent = acc + '%';
+      document.getElementById('res-unanswered').textContent = unanswered;
+
+      showView('quiz-result');
+    }
+
+    // =========================================================================
+    // 8. INIT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboardStats();
+      renderDashboardSegments();
+      renderMateriView();
+    });
+  </script>
+</body>
+</html>
